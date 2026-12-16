@@ -11,7 +11,8 @@ import { Seal, SectionHeading } from "@/components/ornament";
 import { PageHero } from "@/components/page-hero";
 import { ServiceCard } from "@/components/service-card";
 import { site } from "@/config/site";
-import { getService, services } from "@/data/services";
+import { services as defaultServices } from "@/data/services";
+import { getAllServices } from "@/lib/content/managed";
 import { pageMetadata } from "@/lib/seo";
 import { serviceEnquiryMessage, whatsappLink } from "@/lib/whatsapp";
 
@@ -20,12 +21,13 @@ import { serviceEnquiryMessage, whatsappLink } from "@/lib/whatsapp";
 export const instant = false;
 
 export function generateStaticParams() {
-  return services.map((s) => ({ slug: s.slug }));
+  return defaultServices.map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/services/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const service = getService(slug);
+  const services = await getAllServices();
+  const service = services.find(s => s.slug === slug);
   if (!service) return {};
   return pageMetadata({
     title: service.slug === "catering" ? "Catering Team in Wayanad — Wedding & Event Menus" : `${service.name} in Wayanad, Kerala`,
@@ -41,11 +43,11 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
 
 export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {
   const { slug } = await params;
-  const service = getService(slug);
+  const services = await getAllServices();
+  const service = services.find(s => s.slug === slug);
   if (!service) notFound();
 
-  const position = services.indexOf(service);
-  const related = [1, 2, 3].map((n) => services[(position + n) % services.length]);
+  const related = services.filter(s => s.slug !== slug).slice(0, 3);
   const enquireLink = whatsappLink(serviceEnquiryMessage(service.name));
 
   return (
@@ -99,7 +101,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </Reveal>
       </section>
 
-      <section className="wine-section py-28">
+      {service.features.length > 0 && <section className="wine-section py-28">
         <div className="mx-auto max-w-6xl px-6 sm:px-8">
           <Reveal>
             <SectionHeading tag="What's included" title={<>The <em>details</em></>} light />
@@ -113,7 +115,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             ))}
           </Stagger>
         </div>
-      </section>
+      </section>}
 
       <section className="paper-section py-28">
         <div className="mx-auto grid max-w-[90rem] gap-16 px-6 sm:px-8 lg:grid-cols-[1fr_1.4fr]">
@@ -128,7 +130,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             </p>
           </Reveal>
           <Reveal delay={0.15}>
-            <EnquiryForm defaultService={service.name} />
+            <EnquiryForm defaultService={service.name} serviceOptions={services.map(({ name, slug }) => ({ name, slug }))} />
           </Reveal>
         </div>
       </section>

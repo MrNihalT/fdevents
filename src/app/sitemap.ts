@@ -1,13 +1,13 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/config/site";
 import { locations } from "@/data/locations";
-import { services } from "@/data/services";
+import { getAllServices } from "@/lib/content/managed";
 import { getGallery, getVideos } from "@/lib/content";
 
 const absolute = (url: string) => (url.startsWith("/") ? `${site.url}${url}` : url);
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [gallery, videos] = await Promise.all([getGallery(), getVideos()]);
+  const [gallery, videos, services] = await Promise.all([getGallery(), getVideos(), getAllServices()]);
   const latest = (items: { createdAt: string }[]) => (items[0] ? new Date(items[0].createdAt) : undefined);
 
   const pages: MetadataRoute.Sitemap = [

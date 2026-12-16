@@ -19,7 +19,7 @@ function worker({ offline = false, cached = new Response("Offline contacts") } =
     },
     caches: {
       open: async () => ({ add: async (path) => added.push(path), match: async () => cached }),
-      keys: async () => ["fd-events-offline-v0", "fd-events-offline-v1", "unrelated-cache"],
+      keys: async () => ["fd-events-offline-v0", "fd-events-offline-v2", "unrelated-cache"],
       delete: async (key) => deleted.push(key),
     },
     fetch: async () => { if (offline) throw new TypeError("Offline"); return network; },

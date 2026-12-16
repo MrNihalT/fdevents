@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { navLinks, site } from "@/config/site";
 import { locations } from "@/data/locations";
-import { services } from "@/data/services";
+import { getAllServices } from "@/lib/content/managed";
 import { whatsappLink } from "@/lib/whatsapp";
 import { ClockIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "./icons";
 import { InstallApp } from "./pwa";
@@ -9,7 +9,8 @@ import { Logo } from "./logo";
 import { Seal } from "./ornament";
 import { SocialLinks } from "./social";
 
-export function Footer() {
+export async function Footer() {
+  const services = await getAllServices();
   const { address } = site;
   return (
     <footer className="wine-section on-dark relative mt-auto overflow-hidden">
@@ -54,7 +55,7 @@ export function Footer() {
           </div>
 
           <FooterList title="Services">
-            {services.slice(0, 8).map((s) => (
+            {services.map((s) => (
               <li key={s.slug}>
                 <Link href={`/services/${s.slug}`} className="text-cream/75 transition-colors hover:text-mustard-soft">
                   {s.name}

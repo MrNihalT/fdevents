@@ -1,3 +1,5 @@
+import { getManagedContent } from "@/lib/content/managed";
+import { InstagramReel } from "@/components/instagram-reel";
 import { JsonLd } from "@/components/json-ld";
 import { Reveal } from "@/components/motion";
 import { Ornament, SectionHeading } from "@/components/ornament";
@@ -19,7 +21,7 @@ export const metadata = pageMetadata({
 });
 
 export default async function FilmsPage() {
-  const videos = await getVideos();
+  const [videos, { reels }] = await Promise.all([getVideos(), getManagedContent()]);
   const [featured, ...rest] = videos;
 
   return (
@@ -50,6 +52,8 @@ export default async function FilmsPage() {
         imageAlt="Bride and groom with garlands on the wedding stage"
         crumbs={[{ name: "Event Films", path: "/films" }]}
       />
+
+      {reels.length > 0 && <section className="mx-auto max-w-6xl px-6 py-24 sm:px-8"><SectionHeading tag="Our work on Instagram" title={<>Celebrations in <em>motion</em></>} /><div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">{reels.map(reel=><Reveal key={reel.id}><InstagramReel reel={reel} /></Reveal>)}</div></section>}
 
       {!featured && <p className="py-28 text-center text-muted">New films are on their way.</p>}
 

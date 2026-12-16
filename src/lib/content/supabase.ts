@@ -1,6 +1,7 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
+import { optimiseUpload } from "./uploads";
 import type { ContentProvider, GalleryItem, Review, VideoItem } from "./types";
 
 // See supabase/schema.sql for the tables and storage bucket this expects.
@@ -64,6 +65,7 @@ export const supabaseProvider: ContentProvider = {
     const sb = client();
     let url = imageUrl;
     if (file && file.size > 0) {
+      file = await optimiseUpload(file);
       const ext = EXTENSIONS[file.type];
       if (!ext) throw new Error("Only JPG, PNG, WEBP or AVIF images are allowed.");
       const objectPath = `${randomUUID()}${ext}`;

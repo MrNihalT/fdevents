@@ -5,9 +5,9 @@ import { isAdmin, signIn, signOut } from "@/lib/auth";
 import { GALLERY_TAG, REVIEWS_TAG, VIDEOS_TAG, content, parseYouTubeId } from "@/lib/content";
 import { galleryCategories } from "@/lib/content/types";
 
-export type FormState = { ok?: boolean; message?: string };
+export type FormState = { ok?: boolean; message?: string; code?: string };
 
-const MAX_UPLOAD = 8 * 1024 * 1024;
+const MAX_UPLOAD = 4 * 1024 * 1024;
 
 async function requireAdmin() {
   if (!(await isAdmin())) throw new Error("Not signed in.");
@@ -35,7 +35,7 @@ export async function addPhotoAction(_: FormState, form: FormData): Promise<Form
     if (!title) return { message: "Please add a title." };
     if (!(galleryCategories as readonly string[]).includes(category)) return { message: "Choose a category." };
     if (!upload) return { message: "Please choose a photo to upload." };
-    if (upload.size > MAX_UPLOAD) return { message: "Photo must be under 8 MB." };
+    if (upload.size > MAX_UPLOAD) return { message: "Photo must be under 4 MB." };
 
     await content.addGalleryItem({ title, category, file: upload });
     updateTag(GALLERY_TAG);

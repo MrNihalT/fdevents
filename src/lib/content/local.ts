@@ -2,6 +2,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { optimiseUpload } from "./uploads";
 import type { ContentProvider, GalleryItem, Review, VideoItem } from "./types";
 
 // Files live outside /public so uploads added after `next build` are still
@@ -37,8 +38,10 @@ export const localProvider: ContentProvider = {
   listGallery: () => readJson<GalleryItem>(GALLERY_FILE),
 
   async addGalleryItem({ title, category, file, imageUrl }) {
+    if (process.env.VERCEL) throw new Error("Connect Supabase to save uploads on Vercel.");
     let url = imageUrl;
     if (file && file.size > 0) {
+      file = await optimiseUpload(file);
       const ext = EXTENSIONS[file.type];
       if (!ext) throw new Error("Only JPG, PNG, WEBP or AVIF images are allowed.");
       const name = `${randomUUID()}${ext}`;

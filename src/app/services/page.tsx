@@ -3,7 +3,7 @@ import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { Ornament, SectionHeading } from "@/components/ornament";
 import { PageHero } from "@/components/page-hero";
 import { ServiceCard } from "@/components/service-card";
-import { services } from "@/data/services";
+import { getAllServices } from "@/lib/content/managed";
 import { whatsappLink } from "@/lib/whatsapp";
 import { photo } from "@/lib/images";
 import { pageMetadata } from "@/lib/seo";
@@ -18,7 +18,8 @@ export const metadata = pageMetadata({
   keywords: ["event management services Wayanad", "wedding services Kerala", "catering and decoration Wayanad"],
 });
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const services = await getAllServices();
   return (
     <>
       <PageHero

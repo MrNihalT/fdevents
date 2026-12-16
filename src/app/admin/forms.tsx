@@ -70,7 +70,7 @@ export function AddPhotoForm({ categories }: { categories: string[] }) {
         </select>
       </label>
       <label className="block">
-        <Label>Upload photo (JPG / PNG / WEBP, max 8 MB)</Label>
+        <Label>Upload photo (JPG / PNG / WEBP, max 4 MB)</Label>
         <input name="file" type="file" required accept="image/jpeg,image/png,image/webp,image/avif" className="field" />
       </label>
       <Status state={state} />

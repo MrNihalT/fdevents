@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { services } from "@/data/services";
+import { services as defaults } from "@/data/services";
 import { enquiryMessage, whatsappLink } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "./icons";
 
@@ -18,7 +18,7 @@ const eventTypes = [
 ];
 
 /** Collects event details and opens WhatsApp with them pre-filled. */
-export function EnquiryForm({ defaultService }: { defaultService?: string }) {
+export function EnquiryForm({ defaultService, serviceOptions = defaults }: { defaultService?: string; serviceOptions?: { name: string; slug: string }[] }) {
   const [selected, setSelected] = useState<string[]>(defaultService ? [defaultService] : []);
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -65,7 +65,7 @@ export function EnquiryForm({ defaultService }: { defaultService?: string }) {
       <fieldset>
         <legend className="label mb-4">Services needed</legend>
         <div className="flex flex-wrap gap-2">
-          {services.map((s) => {
+          {serviceOptions.map((s) => {
             const on = selected.includes(s.name);
             return (
               <button

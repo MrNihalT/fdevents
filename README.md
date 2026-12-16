@@ -1,12 +1,12 @@
 # FD Events — Website
 
-Vintage-retro, premium, SEO-optimised website for **FD Events**, an event management team in Wayanad, Kerala.
+Classic, professional, SEO-optimised website for **FD Events**, an event management team in Wayanad, Kerala.
 Built with Next.js 16 (App Router, Cache Components), Tailwind CSS v4, Motion (Framer Motion) and Lenis smooth scroll.
 
-**Design:** "Kerala heritage print": aged-paper cream, deep wine, mustard and warm ink; Bodoni Moda display type,
-Lora body and Courier Prime typewriter labels; postage-stamp photo frames, a rotating seal badge, halftone texture
-and offset print-shadow buttons. Animations (masked headline reveals, photo curtain reveals, parallax, page
-transitions, scroll progress) are transform-only and respect "reduce motion".
+**Design:** the original Kerala heritage theme — warm cream paper, wine, mustard gold, serif display
+headings, ticket-style labels, an arched hero photograph, framed photos and the original transitions.
+The four signature hero slides remain available; the newest enabled seasonal spotlight takes the first position.
+Motion respects the visitor's reduced-motion setting and the slideshow has a pause control.
 
 ## Quick start
 
@@ -22,7 +22,7 @@ npm run dev                  # http://localhost:3000
 | --- | --- |
 | Business name, phone, WhatsApp, address, socials, map location | `src/config/site.ts` |
 | Services (text, photos, features, SEO keywords), FAQs | `src/data/services.ts` |
-| Colours & fonts (vintage theme) | `src/app/globals.css`, `src/app/layout.tsx` |
+| Colours & fonts (heritage theme) | `src/app/globals.css`, `src/app/layout.tsx` |
 | Album photos, event films (YouTube) & client reviews | **`/admin`** in the browser (or `content/*.json`) |
 | Site photos (hero, services, about…) | `public/images/` — referenced as `photo("photo-…")` via `src/lib/images.ts` |
 
@@ -37,7 +37,7 @@ run `node scripts/download-images.mjs` to fetch a local copy.
 
 Log in with `ADMIN_PASSWORD` to:
 
-- upload work photos to the **Albums** (JPG/PNG/WEBP, up to 8 MB) with a title and category
+- upload work photos to the **Albums** (JPG/PNG/WEBP, up to 4 MB) with a title and category
 - add **Event Films** by pasting any YouTube link (watch, youtu.be, shorts) — the first one is featured on the home page
 - add **client reviews** (name, event, star rating, text) — shown on the home page carousel and `/reviews`
 - delete any of the above
@@ -56,7 +56,7 @@ Pages never talk to storage directly. They go through `src/lib/content`.
   This works on a VPS / any Node host (`npm run build && npm start`). It does **not** persist on serverless hosts like
   Vercel, so use Supabase there.
 - **Supabase:** 
-  1. Create a project and run `supabase/schema.sql` in the SQL editor.
+  1. Create a project and run `supabase/schema.sql`, then `supabase/managed-content.sql` in the SQL editor.
   2. Add `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` to the environment.
   3. Optionally import the current content: `node --env-file=.env.local scripts/seed-supabase.mjs`.
   4. Rebuild. The site switches to Supabase automatically (the admin header shows which storage is active).
@@ -125,3 +125,64 @@ ranking shortcut; useful content, accurate local information, genuine reviews an
 
 Production smoke check: start the app on port 3002, then run `node scripts/check-seo-pwa.mjs`.
 Set `CHECK_ORIGIN` for another local port and `NEXT_PUBLIC_SITE_URL` for a new canonical domain.
+
+## Client dashboard: seasonal events, services, reels and invited reviews
+
+The existing `/admin` password login now manages:
+
+- **Seasonal spotlights:** upload a picture, heading, season and details. Optional inclusive start/end dates use
+  Asia/Kolkata. The newest eligible spotlight appears first, followed by the four signature slides. Hide, enable
+  or delete spotlights from the dashboard. Allow up to a minute for scheduled start/end changes on cached pages.
+- **Services:** add a unique URL name, photo, summary, description and included features. The service appears in
+  `/services`, its own `/services/[slug]` page, the sitemap, footer and contact/service enquiry forms.
+- **Instagram work reels:** paste a public reel/post URL, title and optional description. Only validated Instagram
+  URLs are accepted; iframe HTML and arbitrary embed sources are rejected. Reels appear on `/films` and the
+  newest three on the homepage. Embeds load only after a visitor clicks, with a direct Instagram fallback.
+- **Review invitations:** enter a customer name and event, then generate a random one-time code. Copy it immediately
+  and send it with `/write-review`. Only a SHA-256 hash is stored. Codes expire in 30 days and can be revoked.
+  Customers cannot change the invitation's name/event. Submitted reviews wait for admin approval before publication.
+  Deleting a submission does not re-enable its used code; issue a new invitation if needed.
+
+### Enable the live backend
+
+1. Create a free Supabase project in a region near the website's visitors/server (for example a nearby India region
+   when available). Choose the region carefully; it affects latency more than a blanket platform comparison.
+2. Run `supabase/schema.sql`, then **`supabase/managed-content.sql`** in the Supabase SQL editor.
+3. Configure `NEXT_PUBLIC_SUPABASE_URL`, server-only `SUPABASE_SERVICE_ROLE_KEY`, and a strong `ADMIN_PASSWORD`
+   in the hosting environment, then rebuild. Never expose the service-role key through a NEXT_PUBLIC variable.
+4. Test the entire flow: generate invitation → open `/write-review` → paste code → submit → approve in `/admin`.
+5. The supplied SQL consumes invitation codes in one database transaction using a row lock, preventing concurrent
+   redemptions. Pending reviews and invitation hashes are server-only tables protected by RLS and restricted grants.
+
+Supabase is not configured automatically. Until its credentials and SQL are installed, local development uses
+`content/managed.json`; that file contains private customer records and is ignored by Git. Managed writes on Vercel
+are intentionally blocked without Supabase because a deployment filesystem cannot persist them. Existing local
+photos/reviews and the new managed entries need separate migration if created during development; the existing seed
+script handles only the original content collections. Customer codes are never stored as plaintext.
+
+Uploads are validated and compressed with Sharp to WebP at a maximum of 1920px before storage. This reduces storage
+and bandwidth; no paid Supabase image-transformation feature is required. Instagram/YouTube videos are embedded,
+not uploaded to the database. Supplied HEIC originals stay local and are ignored by Git. The earlier higher-quality stock photos are used on
+the public site; the supplied stage/catering copies are retained in the workspace but are not published in the gallery.
+
+Run `node --test tests/managed-content.test.mjs` to check code redemption races, revocation/expiry, review visibility,
+seasonal date boundaries, local write concurrency and Instagram URL validation. These exercise the local provider;
+run the live invitation flow after installing the SQL to verify database permissions and the RPC deployment.
+
+Hosting note: Vercel Hobby is restricted to personal/non-commercial usage. Confirm an appropriate hosting plan for
+this business site; a free database does not remove hosting-plan restrictions. No paid service has been purchased.
+
+## How to verify Supabase
+
+Open `/admin`, sign in, and find **Backend connection**.
+
+- **Not configured · local storage:** one or both server environment variables are missing.
+- **Configured · test needed:** credentials exist, but this is not proof of a live connection.
+- Press **Test Supabase connection** to query all five tables and verify the public `gallery` bucket.
+- **Connected to Supabase:** every read check passed; the panel shows the time of the test.
+- **Connection failed:** inspect the failed checks, project activity, server key and both SQL migrations.
+
+After a successful read test, upload a photo and complete a test invitation → customer submission → approval
+workflow to confirm write permissions and the review RPC. This diagnostic never exposes keys and is available
+only to a signed-in admin. Configure environment variables separately in local `.env.local` and the deployment
+host, then restart/redeploy. A locally connected project does not prove that the live deployment is connected.

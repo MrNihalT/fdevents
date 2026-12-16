@@ -40,3 +40,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Keep original supplied HEIC files locally; deploy optimized JPEG copies.
+/public/images/stage/*.heic
+/public/images/catering/*.heic
+/content/managed.json
+/content/uploads/

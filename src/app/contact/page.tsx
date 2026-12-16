@@ -1,3 +1,4 @@
+import { getAllServices } from "@/lib/content/managed";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { ClockIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/icons";
 import { JsonLd, faqJsonLd } from "@/components/json-ld";
@@ -21,7 +22,8 @@ export const metadata = pageMetadata({
   keywords: ["contact event management Wayanad", "book wedding planner Kalpetta", "event planner phone number Wayanad"],
 });
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const services = await getAllServices();
   const { address } = site;
   const mapQuery = encodeURIComponent(`${address.street}, ${address.locality}, ${address.district}, ${address.region} ${address.postalCode}`);
 
@@ -95,7 +97,7 @@ export default function ContactPage() {
           </div>
         </Reveal>
         <Reveal delay={0.15}>
-          <EnquiryForm />
+          <EnquiryForm serviceOptions={services.map(({ name, slug }) => ({ name, slug }))} />
         </Reveal>
       </section>
 

@@ -49,15 +49,7 @@ const nextConfig: NextConfig = {
   experimental: {
     serverActions: {
       // Photo uploads from the admin panel
-      bodySizeLimit: "8mb",
-    },
-  },
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
+      bodySizeLimit: "10mb",
     },
   },
 };

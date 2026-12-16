@@ -1,10 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FaqAccordion } from "@/components/faq-accordion";
+import { getAllServices, getManagedContent } from "@/lib/content/managed";
+import { InstagramReel } from "@/components/instagram-reel";
 import { Hero } from "@/components/hero";
 import { JsonLd, faqJsonLd } from "@/components/json-ld";
 import { ServiceMarquee } from "@/components/marquee";
-import { CountUp, ImageCurtain, Parallax, Reveal, Stagger, StaggerItem } from "@/components/motion";
+import {
+  CountUp,
+  ImageCurtain,
+  Parallax,
+  Reveal,
+  Stagger,
+  StaggerItem,
+} from "@/components/motion";
 import { Seal, SectionHeading } from "@/components/ornament";
 import { ReviewCarousel } from "@/components/reviews";
 import { ServiceCard } from "@/components/service-card";
@@ -13,9 +22,8 @@ import { YouTubeLite } from "@/components/youtube";
 import { site } from "@/config/site";
 import { about } from "@/data/company";
 import { locations } from "@/data/locations";
-import { getService, services } from "@/data/services";
+import { getService } from "@/data/services";
 import { getGallery, getReviews, getVideos } from "@/lib/content";
-import { photo } from "@/lib/images";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = {
@@ -64,22 +72,37 @@ const homeFaqs = [
   },
 ];
 
-const featured = ["wedding-management", "catering", "stage-events", "islamic-counter", "mehandi", "premium-vehicles"]
+const featured = [
+  "wedding-management",
+  "catering",
+  "stage-events",
+  "islamic-counter",
+  "mehandi",
+  "premium-vehicles",
+]
   .map(getService)
   .filter((s) => s !== undefined);
 
-const stats = [
-  { value: "Years", suffix: "", label: "Of event experience" },
-  { value: services.length, suffix: "", label: "Services, one team" },
-];
-
 export default async function Home() {
-  const [gallery, videos, reviews] = await Promise.all([getGallery(), getVideos(), getReviews()]);
+  const [gallery, videos, reviews, allServices, managed] = await Promise.all([
+    getGallery(),
+    getVideos(),
+    getReviews(),
+    getAllServices(),
+    getManagedContent(),
+  ]);
   const film = videos[0];
+  const stats = [
+    { value: "Years", suffix: "", label: "Of event experience" },
+    { value: allServices.length, suffix: "", label: "Services, one team" },
+  ];
 
   return (
     <>
-      <Hero />
+      <Hero
+        key={managed.activePromotion?.id || "main"}
+        promotion={managed.activePromotion}
+      />
       <ServiceMarquee />
 
       {/* Introduction */}
@@ -88,8 +111,8 @@ export default async function Home() {
           <Parallax offset={30} className="stamp w-[80%] -rotate-3">
             <ImageCurtain className="aspect-[4/5]">
               <Image
-                src={photo("pexels-36740097")}
-                alt="Smiling bride lifting her red dupatta at a wedding planned by FD Events"
+                src="/images/pexels-36740097.jpg"
+                alt="Bride lifting her red dupatta at a wedding"
                 fill
                 quality={90}
                 sizes="(min-width: 1024px) 34vw, 80vw"
@@ -97,11 +120,14 @@ export default async function Home() {
               />
             </ImageCurtain>
           </Parallax>
-          <Parallax offset={-50} className="stamp absolute! bottom-0 right-0 w-[52%] rotate-[4deg]">
+          <Parallax
+            offset={-50}
+            className="stamp absolute! bottom-0 right-0 w-[52%] rotate-[4deg]"
+          >
             <ImageCurtain className="aspect-square" delay={0.2}>
               <Image
-                src={photo("pexels-29169318")}
-                alt="Bridal mehandi and gold bangles by FD Events artists"
+                src="/images/pexels-29169318.jpg"
+                alt="Bridal mehandi and gold bangles"
                 fill
                 quality={90}
                 sizes="(min-width: 1024px) 22vw, 50vw"
@@ -120,19 +146,46 @@ export default async function Home() {
           <p className="mt-8 text-lg text-muted">{about.introduction}</p>
           <p className="mt-5 text-lg text-muted">{about.services}</p>
           <p className="mt-5 text-muted">
-            Looking for the best event management in Wayanad for your celebration? Explore our{" "}
-            <Link href="/event-management/wayanad" className="underline underline-offset-4">Wayanad event planning services</Link>,{" "}
-            <Link href="/services/catering" className="underline underline-offset-4">catering team and menus</Link>, and{" "}
-            <Link href="/event-management" className="underline underline-offset-4">event management across Kerala</Link>.
-            We start with your ideas, traditions and budget.
+            Looking for the best event management in Wayanad for your
+            celebration? Explore our{" "}
+            <Link
+              href="/event-management/wayanad"
+              className="underline underline-offset-4"
+            >
+              Wayanad event planning services
+            </Link>
+            ,{" "}
+            <Link
+              href="/services/catering"
+              className="underline underline-offset-4"
+            >
+              catering team and menus
+            </Link>
+            , and{" "}
+            <Link
+              href="/event-management"
+              className="underline underline-offset-4"
+            >
+              event management across Kerala
+            </Link>
+            . We start with your ideas, traditions and budget.
           </p>
 
           <dl className="mt-12 grid grid-cols-2 border-y-[1.5px] border-ink">
             {stats.map((s, i) => (
-              <div key={s.label} className={`flex flex-col-reverse py-6 ${i ? "border-l border-dashed border-rule pl-5" : ""}`}>
-                <dt className="mt-2 font-mono text-[0.7rem] uppercase leading-snug tracking-[0.1em] text-muted">{s.label}</dt>
+              <div
+                key={s.label}
+                className={`flex flex-col-reverse py-6 ${i ? "border-l border-dashed border-rule pl-5" : ""}`}
+              >
+                <dt className="mt-2 font-mono text-[0.7rem] uppercase leading-snug tracking-[0.1em] text-muted">
+                  {s.label}
+                </dt>
                 <dd className="display text-4xl text-wine sm:text-6xl">
-                  {typeof s.value === "number" ? <CountUp to={s.value} suffix={s.suffix} /> : s.value}
+                  {typeof s.value === "number" ? (
+                    <CountUp to={s.value} suffix={s.suffix} />
+                  ) : (
+                    s.value
+                  )}
                 </dd>
               </div>
             ))}
@@ -147,8 +200,16 @@ export default async function Home() {
       <section className="paper-section border-y-[1.5px] border-ink py-28 lg:py-36">
         <div className="mx-auto max-w-[90rem] px-6 sm:px-8">
           <Reveal>
-            <SectionHeading tag="What we do" title={<>Our signature <em>services</em></>}>
-              Book a complete celebration or only what you need — each service delivered by our own team.
+            <SectionHeading
+              tag="What we do"
+              title={
+                <>
+                  Our signature <em>services</em>
+                </>
+              }
+            >
+              Book a complete celebration or only what you need — each service
+              delivered by our own team.
             </SectionHeading>
           </Reveal>
           <Stagger className="grid gap-x-12 gap-y-20 sm:grid-cols-2 lg:grid-cols-3">
@@ -160,7 +221,7 @@ export default async function Home() {
           </Stagger>
           <Reveal className="mt-20 text-center">
             <Link href="/services" className="btn btn-wine">
-              View all {services.length} services
+              View all {allServices.length} services
             </Link>
           </Reveal>
         </div>
@@ -170,7 +231,15 @@ export default async function Home() {
       {gallery.length > 0 && (
         <section className="mx-auto max-w-[90rem] px-6 py-28 sm:px-8 lg:py-36">
           <Reveal className="flex flex-col items-start justify-between gap-2 md:flex-row md:items-end">
-            <SectionHeading tag="Selected work" title={<>Moments we&apos;ve <em>crafted</em></>} align="left" />
+            <SectionHeading
+              tag="Selected work"
+              title={
+                <>
+                  Moments we&apos;ve <em>crafted</em>
+                </>
+              }
+              align="left"
+            />
             <Link href="/albums" className="link-line mb-16 shrink-0 text-wine">
               Explore all albums
             </Link>
@@ -184,7 +253,15 @@ export default async function Home() {
         <section className="wine-section relative overflow-hidden py-28 lg:py-36">
           <div className="mx-auto max-w-6xl px-6 sm:px-8">
             <Reveal>
-              <SectionHeading tag="Event films" title={<>Watch the <em>story</em> unfold</>} light>
+              <SectionHeading
+                tag="Event films"
+                title={
+                  <>
+                    Watch the <em>story</em> unfold
+                  </>
+                }
+                light
+              >
                 {film.title}
               </SectionHeading>
             </Reveal>
@@ -211,8 +288,9 @@ export default async function Home() {
             Kerala&apos;s celebrations, <em>rooted</em> in Wayanad.
           </h2>
           <p className="mt-8 text-lg text-muted">
-            From intimate home weddings to grand receptions for thousands of guests, {site.name} plans weddings and
-            events for every family — in Wayanad, Kozhikode, Malappuram, Kannur and beyond.
+            From intimate home weddings to grand receptions for thousands of
+            guests, {site.name} plans weddings and events for every family — in
+            Wayanad, Kozhikode, Malappuram, Kannur and beyond.
           </p>
           <ul className="mt-10 grid grid-cols-2 gap-x-8 border-t-[1.5px] border-ink sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
             {locations.map((l) => (
@@ -222,7 +300,10 @@ export default async function Home() {
                   className="group flex items-center justify-between py-4 text-ink transition-colors hover:text-wine"
                 >
                   <span className="display text-xl">{l.name}</span>
-                  <span aria-hidden="true" className="font-mono text-wine transition-transform duration-300 group-hover:translate-x-1">
+                  <span
+                    aria-hidden="true"
+                    className="font-mono text-wine transition-transform duration-300 group-hover:translate-x-1"
+                  >
                     →
                   </span>
                 </Link>
@@ -234,6 +315,31 @@ export default async function Home() {
           <FaqAccordion items={homeFaqs} />
         </Reveal>
       </section>
+
+      {managed.reels.length > 0 && (
+        <section className="paper-section py-24">
+          <div className="mx-auto max-w-[90rem] px-6 sm:px-8">
+            <SectionHeading
+              tag="From our celebrations"
+              title={
+                <>
+                  A closer look at <em>the moments</em>
+                </>
+              }
+            />
+            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+              {managed.reels.slice(0, 3).map((reel) => (
+                <Reveal key={reel.id}>
+                  <InstagramReel reel={reel} />
+                </Reveal>
+              ))}
+            </div>
+            <Link href="/films" className="btn btn-outline mt-10">
+              All event films
+            </Link>
+          </div>
+        </section>
+      )}
 
       {/* Client reviews */}
       {reviews.length > 0 && (

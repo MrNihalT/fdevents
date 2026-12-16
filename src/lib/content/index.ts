@@ -33,7 +33,9 @@ export async function getReviews() {
   "use cache";
   cacheLife("hours");
   cacheTag(REVIEWS_TAG);
-  return content.listReviews();
+  const { getManagedContent } = await import("./managed");
+  const [reviews, managed] = await Promise.all([content.listReviews(), getManagedContent()]);
+  return [...managed.reviews, ...reviews];
 }
 
 /** Accepts a full YouTube URL (watch, youtu.be, shorts, embed) or a bare ID. */
