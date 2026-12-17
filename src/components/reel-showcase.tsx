@@ -26,7 +26,7 @@ export function ReelShowcase({ reels }: { reels: Reel[] }) {
         const visible = Math.abs(offset) <= 1;
         const active = offset === 0;
         return <div key={reel.id} className="reel-slide" data-active={active} aria-hidden={!active} style={{ transform: `translateX(calc(-50% + ${offset} * var(--reel-step))) scale(${active ? 1 : .82})`, opacity: visible ? active ? 1 : .7 : 0, zIndex: active ? 2 : 1, visibility: visible ? "visible" : "hidden" }}>
-          <InstagramReel reel={reel} number={index + 1} active={active} />
+          {visible && <InstagramReel reel={reel} number={index + 1} active={active} />}
           {!active && <button type="button" className="absolute inset-0 cursor-pointer rounded-[1.75rem]" tabIndex={-1} aria-label={`Select reel ${index + 1}`} onClick={() => setCurrent(index)} />}
         </div>;
       })}

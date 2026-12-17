@@ -55,16 +55,15 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
         </div>
       )}
 
-      <motion.ul layout className="columns-1 gap-5 sm:columns-2 lg:columns-3">
+      <motion.ul className="columns-1 gap-5 sm:columns-2 lg:columns-3">
         <AnimatePresence mode="popLayout">
           {visible.map((item, i) => (
             <motion.li
               key={item.id}
-              layout
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
               className="mb-5 break-inside-avoid"
             >
               <button
@@ -79,7 +78,7 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
                   height={i % 3 === 0 ? 1050 : 600}
                   quality={85}
                   sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                  className="film h-auto w-full object-cover group-hover:scale-105"
+                  className="film h-auto w-full object-cover group-hover:scale-[1.025]"
                 />
                 <span className="absolute inset-0 bg-gradient-to-t from-ink/80 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                 <span className="absolute inset-x-0 bottom-0 translate-y-3 p-5 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">

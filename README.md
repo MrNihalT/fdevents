@@ -236,3 +236,13 @@ media URLs can expire; maintain the account token in Meta, and a failed video fa
 Older posts, private/unavailable media, expired tokens or missing credentials may show a preserved legacy cover
 or neutral FD placeholder. The admin's configured message confirms settings exist, not a successful live API test.
 No Meta account credentials have been configured or live-tested as part of this change.
+
+
+## Favicon and restrained motion
+
+`src/app/icon.svg` is the FD monogram; `node scripts/generate-favicon.mjs` regenerates the 16/32/48 px
+`src/app/favicon.ico` fallback. Next automatically adds both icon links. Existing home-screen icons remain available.
+Hero photos and copy now paint immediately, with no curtain, delayed text or scroll-linked parallax. A short
+CSS entrance, gentle card hover and smaller scroll reveals preserve the classic feel. Reduced-motion preferences
+disable CSS transitions/animations and are respected by Motion. Only the three visible reel cards mount media,
+and reel videos start downloading when selected. No extra animation library was installed.

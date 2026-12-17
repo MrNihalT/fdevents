@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { JsonLd, breadcrumbJsonLd } from "./json-ld";
-import { MaskReveal, Reveal } from "./motion";
+import { MaskReveal } from "./motion";
 
 type Crumb = { name: string; path: string };
 
@@ -33,7 +33,8 @@ export function PageHero({
           src={image}
           alt={imageAlt}
           fill
-          priority
+          loading="eager"
+          fetchPriority="high"
           quality={85}
           sizes="100vw"
           className="object-cover"
@@ -41,7 +42,7 @@ export function PageHero({
         />
         <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/35 to-ink/25" />
       </div>
-      <Reveal className="on-dark mx-auto w-full max-w-[90rem] px-6 sm:px-8">
+      <div className="on-dark mx-auto w-full max-w-[90rem] px-6 sm:px-8">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-cream/70">
             {trail.map((c, i) => (
@@ -71,7 +72,7 @@ export function PageHero({
           <MaskReveal delay={0.15}>{title}</MaskReveal>
         </h1>
         {children && <div className="mt-6 max-w-2xl text-lg text-cream/80">{children}</div>}
-      </Reveal>
+      </div>
     </section>
   );
 }

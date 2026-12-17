@@ -308,3 +308,14 @@ body {
   .reel-slide { width: 72vw; max-width: 320px; height: auto; aspect-ratio: 9 / 16; }
 }
 @media (prefers-reduced-motion: reduce) { .reel-slide { transition: none; } }
+
+/* Brief movement, with content visible from the first server-rendered paint. */
+@keyframes quiet-enter {
+  from { transform: translateY(8px); }
+  to { transform: translateY(0); }
+}
+.hero-enter { animation: quiet-enter 550ms cubic-bezier(.22, 1, .36, 1); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .service-card { transition: transform 250ms ease, box-shadow 250ms ease; }
+  .service-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px -18px rgb(41 35 31 / .3); }
+}

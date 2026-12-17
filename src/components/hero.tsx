@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type { Promotion } from "@/lib/content/managed-types";
 import { site } from "@/config/site";
@@ -40,7 +40,6 @@ const mainSlides = [
   },
 ];
 
-const ease = [0.22, 1, 0.36, 1] as const;
 const DURATION = 6500;
 
 export function Hero({ promotion }: { promotion?: Promotion | null }) {
@@ -52,12 +51,8 @@ export function Hero({ promotion }: { promotion?: Promotion | null }) {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref);
   const [index, setIndex] = useState(0);
-  // Slides mount one step ahead of the one on screen, so the next photo is
-  // already decoded when it fades in, without loading all four up front.
+  // Load the first photo immediately; other slides mount only when requested.
   const [mounted, setMounted] = useState(1);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "10%"]);
-  const fade = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
 
   const show = (i: number) => {
     setPaused(true);
@@ -90,8 +85,7 @@ export function Hero({ promotion }: { promotion?: Promotion | null }) {
       />
 
       {/* Photo: full-bleed on phones, an arch window on desktop */}
-      <motion.div
-        style={{ y }}
+      <div
         className="absolute inset-0 -z-10 lg:inset-auto lg:right-[max(3rem,calc((100vw-90rem)/2+4rem))] lg:top-[calc(50%+2.25rem)] lg:w-[min(34vw,calc((100svh-14rem)*0.75),33rem)] lg:-translate-y-1/2"
       >
         <span
@@ -102,22 +96,22 @@ export function Hero({ promotion }: { promotion?: Promotion | null }) {
           ✺
         </span>
         {/* CSS (not JS) reveal, so the photo paints before hydration */}
-        <div className="relative h-full animate-arch-reveal overflow-hidden bg-wine-deep lg:aspect-[3/4] lg:h-auto lg:rounded-t-full">
+        <div className="relative h-full overflow-hidden bg-wine-deep lg:aspect-[3/4] lg:h-auto lg:rounded-t-full">
           {slides.slice(0, mounted).map((s, i) => (
             <div
               key={s.src}
               aria-hidden={i !== index}
-              className={`absolute inset-0 transition-opacity duration-[1600ms] ease-in-out ${i === index ? "opacity-100" : "opacity-0"}`}
+              className={`absolute inset-0 transition-opacity duration-[900ms] ease-in-out ${i === index ? "opacity-100" : "opacity-0"}`}
             >
               <Image
                 src={s.src}
                 alt={s.alt}
                 fill
-                preload={i === 0}
+                loading={i === 0 ? "eager" : "lazy"}
                 fetchPriority={i === 0 ? "high" : "low"}
                 quality={85}
                 sizes="(min-width: 1024px) min(34vw, 33rem), 100vw"
-                className={`object-cover ${s.position} ${i === index ? "motion-safe:animate-kenburns" : ""}`}
+                className={`object-cover ${s.position}`}
               />
             </div>
           ))}
@@ -156,7 +150,7 @@ export function Hero({ promotion }: { promotion?: Promotion | null }) {
             </div>
           </div>
         </div>
-      </motion.div>
+      </div>
 
       {/* Social rail */}
       <div className="absolute left-6 top-1/2 hidden -translate-y-1/2 flex-col items-center gap-5 xl:flex">
@@ -167,59 +161,38 @@ export function Hero({ promotion }: { promotion?: Promotion | null }) {
         <span className="h-16 w-px bg-cream/40" />
       </div>
 
-      <motion.div
-        style={{ opacity: fade }}
+      <div
         className={`mx-auto w-full max-w-[90rem] px-6 pb-10 sm:px-8 sm:pb-16 lg:pb-0 lg:pt-20 xl:pl-24 ${seasonal ? "pt-28" : ""}`}
       >
         <div className="on-dark max-w-4xl text-cream lg:max-w-[50%] xl:max-w-[54%]">
           {/* The page's real H1 carries the search phrase; the big line below is the visual headline. */}
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.3, ease }}
-            className="tag mb-5 max-w-md text-sm leading-relaxed sm:mb-6 sm:max-w-none"
-          >
+          <p className="tag mb-5 max-w-md text-sm leading-relaxed sm:mb-6 sm:max-w-none">
             {seasonal ? promotion.season || "In season" : "FD Events · Wayanad, Kerala"}
-          </motion.p>
+          </p>
           <h1 className="display text-[2.3rem] sm:text-5xl lg:text-[3.5rem] xl:text-[4.1rem]">
             {seasonal ? promotion.heading : [
               { text: "Event management ", em: false },
               { text: "& catering ", em: true },
               { text: "in Wayanad.", em: false },
-            ].map((w, i) => (
+            ].map((w) => (
               <span key={w.text} className="block overflow-hidden pb-1">
-                <motion.span
-                  className="block"
-                  initial={{ y: "110%" }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: 1.1, delay: 0.45 + i * 0.13, ease }}
-                >
+                <span className="hero-enter block">
                   {w.em ? <em>{w.text}</em> : w.text}
-                </motion.span>
+                </span>
               </span>
             ))}
           </h1>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 1.05, ease }}
-            className={`mt-6 max-w-lg text-cream/85 ${seasonal ? "text-base" : "hidden text-lg sm:block"}`}
-          >
+          <p className={`mt-6 max-w-lg text-cream/85 ${seasonal ? "text-base" : "hidden text-lg sm:block"}`}>
             {seasonal ? promotion.details : <>Plan your wedding, reception or family event with {site.name}. Tell us your date, venue and guest count to get started.</>}
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 1.2, ease }}
-            className="mt-8 flex flex-col gap-3 pr-1 sm:mt-10 sm:flex-row sm:gap-4 sm:pr-0"
-          >
+          </p>
+          <div className="mt-8 flex flex-col gap-3 pr-1 sm:mt-10 sm:flex-row sm:gap-4 sm:pr-0">
             <a href={whatsappLink(seasonal ? `Hello FD Events! I’d like to enquire about ${promotion.heading}.` : undefined)} target="_blank" rel="noopener noreferrer" className="btn btn-cream">
               <WhatsAppIcon className="h-4 w-4" /> {seasonal ? "Enquire about this event" : "Plan your event"}
             </a>
             <Link href="/services" className="btn btn-outline-light">
               See our services
             </Link>
-          </motion.div>
+          </div>
 
           {/* Phones: compact slide indicator */}
           <div className="mt-8 flex items-center gap-3 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-cream/80 lg:hidden">
@@ -230,7 +203,7 @@ export function Hero({ promotion }: { promotion?: Promotion | null }) {
             </span>
           </div>
         </div>
-      </motion.div>
+      </div>
       <button type="button" onClick={() => setPaused(value => !value)} aria-label={paused ? "Play slideshow" : "Pause slideshow"} className="absolute bottom-2 right-6 z-10 min-h-11 cursor-pointer px-3 font-mono text-xs text-cream/80 sm:right-8">
         {paused ? "Play" : "Pause"}
       </button>

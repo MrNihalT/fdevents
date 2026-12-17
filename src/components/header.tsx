@@ -31,7 +31,7 @@ export function Header() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,padding] duration-500 ${
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300 ${
           solid
             ? "bg-cream/95 py-3 shadow-[0_1px_0_var(--color-rule)] backdrop-blur-md"
             : "bg-gradient-to-b from-ink/55 to-transparent py-6"
@@ -106,7 +106,7 @@ export function Header() {
             initial={{ y: "-100%" }}
             animate={{ y: 0 }}
             exit={{ y: "-100%" }}
-            transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: 0.35, ease: [0.76, 0, 0.24, 1] }}
             className="wine-section fixed inset-0 z-[90] flex flex-col overflow-y-auto px-6 py-6"
           >
             <div className="flex items-center justify-between">
@@ -129,7 +129,7 @@ export function Header() {
                     key={l.href}
                     initial={{ opacity: 0, x: -24 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.3 + i * 0.05, duration: 0.5 }}
+                    transition={{ delay: 0.08 + i * 0.025, duration: 0.25 }}
                   >
                     <Link
                       href={l.href}
@@ -148,7 +148,7 @@ export function Header() {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.7 }}
+              transition={{ delay: 0.2 }}
               className="space-y-4"
             >
               <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp w-full">

@@ -14,10 +14,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-/**
- * Respects the visitor's "reduce motion" OS setting for every animation below,
- * and adds buttery smooth scrolling (Lenis, ~3 kB) for everyone else.
- */
+/** Respect the visitor’s reduced-motion preference throughout the site. */
 export function MotionProvider({ children }: { children: ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
@@ -26,26 +23,9 @@ export function MotionProvider({ children }: { children: ReactNode }) {
   );
 }
 
-/** Slides a line of text up from behind a mask — used for section titles. */
-export function MaskReveal({ children, delay = 0 }: { children: ReactNode; delay?: number }) {
-  return (
-    // The visible mask (not the hidden line inside it) is what's watched — a line
-    // pushed fully out of its mask never "intersects", so long titles stayed hidden.
-    <motion.span
-      className="block overflow-hidden pb-[0.12em]"
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true }}
-    >
-      <motion.span
-        className="block"
-        variants={{ hidden: { y: "105%", rotate: 2 }, show: { y: 0, rotate: 0 } }}
-        transition={{ duration: 1, ease, delay }}
-      >
-        {children}
-      </motion.span>
-    </motion.span>
-  );
+/** A short CSS entrance that keeps headings visible before hydration. */
+export function MaskReveal({ children }: { children: ReactNode; delay?: number }) {
+  return <span className="hero-enter block pb-[0.12em]">{children}</span>;
 }
 
 /**
@@ -116,12 +96,12 @@ export function Reveal({ children, className, delay = 0, y = 10, as = "div" }: R
 
 const container = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.09 } },
+  show: { transition: { staggerChildren: 0.045 } },
 };
 
 const item = {
   hidden: { opacity: 0, y: 10, scale: 1 },
-  show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.7, ease } },
+  show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.4, ease } },
 };
 
 export function Stagger({ children, className }: { children: ReactNode; className?: string }) {
