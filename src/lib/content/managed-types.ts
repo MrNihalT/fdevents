@@ -14,12 +14,13 @@ export type ManagedService = Service & { id: string };
 export type Reel = {
   id: string;
   title?: string; // Legacy data only; no longer requested or displayed.
-  shortcode: string;
+  shortcode?: string; // Preserved legacy Instagram data.
+  youtubeId?: string;
   url?: string;
   description?: string; // Legacy data only.
-  videoUrl?: string; // Short-lived URL returned by the connected account API.
   poster?: string;
 };
+export type YouTubeReel = Reel & { youtubeId: string };
 export type GuestReview = {
   id: string;
   name: string;

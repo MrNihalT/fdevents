@@ -7,7 +7,8 @@ for(const path of ['/', '/event-management/wayanad', '/event-management', '/serv
  const canonical=html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
  assert.equal(new URL(canonical).href,new URL(path,publicOrigin).href);
  assert.ok(html.includes('name="description"'));
- assert.ok(!/youtube(?:-nocookie)?\.com|youtu\.be|i\.ytimg\.com/.test(html));
+ // YouTube thumbnails are allowed; the player must stay click-to-load.
+ assert.ok(!/<iframe[^>]+youtube/.test(html));
  assert.ok(!html.includes('From the mandap to the sadya, everything was flawless.'));
  assert.ok(html.includes('fdevents100@gmail.com'));
  if(path==='/films') assert.ok(!html.includes('<iframe'));

@@ -16,8 +16,8 @@ async function requireAdmin() {
 const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 
 export async function loginAction(_: FormState, form: FormData): Promise<FormState> {
-  const ok = await signIn(text(form, "password"));
-  return ok ? { ok: true } : { message: "Wrong password." };
+  const ok = await signIn(String(form.get("password") ?? ""));
+  return ok ? { ok: true } : { message: "Sign-in failed. Check your password, or wait 10 minutes before trying again." };
 }
 
 export async function logoutAction() {
@@ -32,7 +32,7 @@ export async function addPhotoAction(_: FormState, form: FormData): Promise<Form
     const file = form.get("file");
     const upload = file instanceof File && file.size > 0 ? file : undefined;
 
-    if (!title) return { message: "Please add a title." };
+    if (!title || title.length > 160) return { message: "Add a title up to 160 characters." };
     if (!(galleryCategories as readonly string[]).includes(category)) return { message: "Choose a category." };
     if (!upload) return { message: "Please choose a photo to upload." };
     if (upload.size > MAX_UPLOAD) return { message: "Photo must be under 4 MB." };
@@ -57,7 +57,7 @@ export async function addReviewAction(_: FormState, form: FormData): Promise<For
     const name = text(form, "name");
     const quote = text(form, "quote");
     const rating = Number(text(form, "rating"));
-    if (!name || !quote) return { message: "Please add the client's name and review." };
+    if (!name || name.length > 100 || !quote || quote.length > 2000 || text(form, "event").length > 160) return { message: "Add a name (up to 100), event (up to 160) and review (up to 2,000 characters)." };
     if (!Number.isInteger(rating) || rating < 1 || rating > 5) return { message: "Rating must be 1–5." };
 
     await content.addReview({ name, event: text(form, "event"), rating, quote });

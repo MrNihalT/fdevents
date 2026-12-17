@@ -24,7 +24,7 @@ import {
   revokeInvitationAction,
   togglePromotionAction,
 } from "./managed-actions";
-import { instagramPreviewsConfigured } from "@/lib/content/instagram";
+import { parseYouTubeId } from "@/lib/content/video-links";
 import { ConnectionPanel } from "./connection-panel";
 import { galleryCategories } from "@/lib/content/types";
 import {
@@ -62,15 +62,16 @@ export default function AdminPage() {
 }
 
 async function AdminContent() {
+  const signedIn = await isAdmin();
   if (!adminConfigured()) {
     return (
       <p className="card-retro mx-auto max-w-lg p-8 text-center text-muted">
-        Admin is disabled. Set <code className="text-wine">ADMIN_PASSWORD</code>{" "}
-        in <code>.env.local</code> and restart the server.
+        Admin is disabled. Set a unique password of at least 12 characters as <code className="text-wine">ADMIN_PASSWORD</code>{" "}
+        in your server environment (.env.local for development, deployment settings for the live site), then restart or redeploy.
       </p>
     );
   }
-  if (!(await isAdmin())) return <LoginForm />;
+  if (!signedIn) return <LoginForm />;
 
   const results = await Promise.allSettled([
     content.listGallery(),
@@ -278,28 +279,31 @@ async function AdminContent() {
       <section id="media" className="scroll-mt-28 grid gap-8 lg:grid-cols-2">
         <ReelForm />
         <div>
-          <h2 className="display mb-4 text-3xl">Instagram work reels</h2>
-          <p className="mb-6 text-sm text-muted">{instagramPreviewsConfigured() ? "Instagram preview credentials are configured. Previews load for matching posts from the connected account." : "Reel links work now. To show automatic video previews, connect the professional Instagram account using the server settings documented in README."}</p>
+          <h2 className="display mb-4 text-3xl">Showcase videos</h2>
+          <p className="mb-6 text-sm text-muted">YouTube videos play inside the website. The Instagram follow link appears underneath the showcase.</p>
           <ul className="space-y-4">
             {entries
               .filter((e) => e.kind === "reel")
               .map((e) => {
                 const r = e.payload as Reel;
+                const youtubeId = r.youtubeId || parseYouTubeId(r.url || "");
+                const videoUrl = youtubeId ? `https://www.youtube.com/watch?v=${youtubeId}` : r.url || `https://www.instagram.com/reel/${r.shortcode}/`;
                 return (
                   <li key={e.id} className="card-retro p-5">
-                    <p className="break-all text-sm text-ink">https://www.instagram.com/reel/{r.shortcode}/</p>
+                    <p className="break-all text-sm text-ink">{videoUrl}</p>
+                    {!youtubeId && <p className="mt-2 text-sm text-muted">Previous Instagram link · hidden from the showcase. Add its YouTube version above.</p>}
                     <a
-                      href={`https://www.instagram.com/reel/${r.shortcode}/`}
+                      href={videoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-sm underline"
                     >
-                      View on Instagram
+                      {youtubeId ? "View on YouTube" : "View old Instagram link"}
                     </a>
                     <div>
                       <DeleteButton
                         action={removeEntryAction.bind(null, e.id)}
-                        label={`Instagram reel ${r.shortcode}`}
+                        label={`showcase video ${youtubeId || r.shortcode}`}
                       />
                     </div>
                   </li>

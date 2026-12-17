@@ -319,3 +319,25 @@ body {
   .service-card { transition: transform 250ms ease, box-shadow 250ms ease; }
   .service-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px -18px rgb(41 35 31 / .3); }
 }
+
+/* Small finishing motions: quick image settling, fine underlines and directional cues. */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -6px;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms ease;
+}
+.nav-link[aria-current="page"]::after { transform: scaleX(1); }
+.link-arrow { display: inline-block; transition: transform 220ms ease; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .nav-link:hover::after, .nav-link:focus-visible::after { transform: scaleX(1); }
+  .service-card:hover .link-arrow, .instagram-follow:hover .link-arrow { transform: translateX(4px); }
+}
+@keyframes photo-settle { from { transform: scale(1.025); } to { transform: scale(1); } }
+.hero-photo { animation: photo-settle 800ms cubic-bezier(.22, 1, .36, 1); }

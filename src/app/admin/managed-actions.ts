@@ -13,7 +13,7 @@ import {
   revokeInvitation,
   MANAGED_TAG,
 } from "@/lib/content/managed";
-import { parseInstagramShortcode } from "@/lib/content/video-links";
+import { parseYouTubeId } from "@/lib/content/video-links";
 import type { GuestReview, Promotion } from "@/lib/content/managed-types";
 import type { FormState } from "./actions";
 
@@ -162,16 +162,16 @@ export async function reelAction(
 ): Promise<FormState> {
   try {
     await admin();
-    const shortcode = parseInstagramShortcode(text(f, "url"));
-    if (!shortcode) throw new Error("Paste a valid public Instagram reel URL.");
+    const youtubeId = parseYouTubeId(text(f, "url"));
+    if (!youtubeId) throw new Error("Paste a valid YouTube video or Shorts URL.");
     const existing = await listEntries("reel");
-    if (existing.some(entry => "shortcode" in entry.payload && entry.payload.shortcode === shortcode)) throw new Error("This reel is already in the showcase.");
-    await saveEntry("reel", { id: randomUUID(), shortcode, url: `https://www.instagram.com/reel/${shortcode}/` });
+    if (existing.some(entry => "youtubeId" in entry.payload && entry.payload.youtubeId === youtubeId)) throw new Error("This reel is already in the showcase.");
+    await saveEntry("reel", { id: randomUUID(), youtubeId, url: `https://www.youtube.com/watch?v=${youtubeId}` });
     refresh();
     return {
       ok: true,
       message:
-        "Reel card added. Visitors can open the reel directly on Instagram.",
+        "Video added. Visitors can play it in the showcase.",
     };
   } catch (e) {
     return error(e);

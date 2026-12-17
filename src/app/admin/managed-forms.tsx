@@ -173,7 +173,7 @@ export function ServiceForm() {
   );
 }
 export function ReelForm() {
-  return <Form title="Add Instagram reel" description="Paste the public Instagram reel URL. No title, description or cover upload is needed." action={reelAction} button="Add reel" fields={[{ name: "url", label: "Instagram reel URL", type: "url", placeholder: "https://www.instagram.com/reel/…/", max: 2048 }]} />;
+  return <Form title="Add showcase video" description="Paste a YouTube video or Shorts link. No title, description or cover upload is needed. Portrait Shorts fit these cards best." action={reelAction} button="Add video" fields={[{ name: "url", label: "YouTube video URL", type: "url", placeholder: "https://www.youtube.com/shorts/…", max: 2048 }]} />;
 }
 export function InvitationForm() {
   return (

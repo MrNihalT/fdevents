@@ -29,12 +29,10 @@ export async function submitReviewAction(
       message:
         "Thank you for sharing your experience. Your review has been sent to FD Events for approval.",
     };
-  } catch (e) {
+  } catch {
     return {
       message:
-        e instanceof Error
-          ? e.message
-          : "Could not send your review. Please try again.",
+        "This code is invalid, expired or already used, or the service is unavailable. Please contact FD Events if you need help.",
     };
   }
 }

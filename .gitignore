@@ -46,3 +46,7 @@ next-env.d.ts
 /public/images/catering/*.heic
 /content/managed.json
 /content/uploads/
+
+# Local database schema and SQL files (copyable queries are in README.md).
+/supabase/
+*.sql

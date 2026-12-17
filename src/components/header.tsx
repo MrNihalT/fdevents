@@ -50,17 +50,13 @@ export function Header() {
                   <li key={l.href}>
                     <Link
                       href={l.href}
-                      className={`relative text-sm font-semibold tracking-normal transition-colors ${
+                      aria-current={active ? "page" : undefined}
+                      className={`nav-link relative text-sm font-semibold tracking-normal transition-colors ${
                         solid ? "text-ink hover:text-wine" : "text-cream hover:text-mustard-soft"
                       } ${active ? (solid ? "text-wine!" : "text-mustard-soft!") : ""}`}
                     >
                       {l.label}
-                      {active && (
-                        <motion.span
-                          aria-hidden="true"
-                          className="absolute -bottom-1.5 left-0 right-0 h-[1.5px] bg-current"
-                        />
-                      )}
+
                     </Link>
                   </li>
                 );

@@ -111,7 +111,7 @@ export function Hero({ promotion }: { promotion?: Promotion | null }) {
                 fetchPriority={i === 0 ? "high" : "low"}
                 quality={85}
                 sizes="(min-width: 1024px) min(34vw, 33rem), 100vw"
-                className={`object-cover ${s.position}`}
+                className={`hero-photo object-cover ${s.position}`}
               />
             </div>
           ))}
