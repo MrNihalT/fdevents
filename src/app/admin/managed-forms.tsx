@@ -109,7 +109,7 @@ export function PromotionForm() {
   return (
     <Form
       title="Seasonal spotlight"
-      description="Add a Ramadan gathering, Onam sadya or other seasonal celebration. The newest active promotion appears first; your four main slides stay available. Dates use India time."
+      description="Add a Ramadan gathering, Onam sadya or other seasonal celebration. The newest active promotion appears first and in a small, dismissible offer popup. Your four main slides stay available. Dates use India time."
       action={promotionAction}
       button="Publish seasonal spotlight"
       fields={[
@@ -173,30 +173,7 @@ export function ServiceForm() {
   );
 }
 export function ReelForm() {
-  return (
-    <Form
-      title="Instagram work reel"
-      description="Paste a public Instagram reel or post URL. Visitors choose when to load the embedded video. Embedding must be enabled on the original post."
-      action={reelAction}
-      button="Add work reel"
-      fields={[
-        {
-          name: "url",
-          label: "Instagram link",
-          type: "url",
-          placeholder: "https://www.instagram.com/reel/…/",
-        },
-        { name: "title", label: "Title", max: 120 },
-        {
-          name: "description",
-          label: "Short description (optional)",
-          type: "textarea",
-          required: false,
-          max: 500,
-        },
-      ]}
-    />
-  );
+  return <Form title="Add Instagram reel" description="Paste the public Instagram reel URL. No title, description or cover upload is needed." action={reelAction} button="Add reel" fields={[{ name: "url", label: "Instagram reel URL", type: "url", placeholder: "https://www.instagram.com/reel/…/", max: 2048 }]} />;
 }
 export function InvitationForm() {
   return (

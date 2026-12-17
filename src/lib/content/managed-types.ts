@@ -13,9 +13,12 @@ export type Promotion = {
 export type ManagedService = Service & { id: string };
 export type Reel = {
   id: string;
-  title: string;
+  title?: string; // Legacy data only; no longer requested or displayed.
   shortcode: string;
-  description: string;
+  url?: string;
+  description?: string; // Legacy data only.
+  videoUrl?: string; // Short-lived URL returned by the connected account API.
+  poster?: string;
 };
 export type GuestReview = {
   id: string;

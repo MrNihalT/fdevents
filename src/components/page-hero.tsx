@@ -12,6 +12,7 @@ export function PageHero({
   title,
   image,
   imageAlt = "",
+  imagePosition = "50% 50%",
   crumbs,
   children,
 }: {
@@ -19,12 +20,13 @@ export function PageHero({
   title: ReactNode;
   image: string;
   imageAlt?: string;
+  imagePosition?: string;
   crumbs: Crumb[];
   children?: ReactNode;
 }) {
   const trail = [{ name: "Home", path: "/" }, ...crumbs];
   return (
-    <section className="relative isolate flex min-h-[66svh] items-end overflow-hidden bg-ink pb-16 pt-40 text-cream sm:min-h-[74svh] sm:pb-20">
+    <section className="relative isolate flex min-h-[420px] items-end overflow-hidden bg-ink pb-16 pt-40 text-cream sm:min-h-[480px] sm:pb-20">
       <JsonLd data={breadcrumbJsonLd(trail)} />
       <div className="absolute inset-0 -z-10">
         <Image
@@ -32,9 +34,10 @@ export function PageHero({
           alt={imageAlt}
           fill
           priority
-          quality={90}
+          quality={85}
           sizes="100vw"
           className="object-cover"
+          style={{ objectPosition: imagePosition }}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/35 to-ink/25" />
       </div>
@@ -62,7 +65,7 @@ export function PageHero({
           className={`display mt-5 max-w-5xl ${
             typeof title === "string" && title.length > 40
               ? "text-[2.1rem] leading-[1.12] sm:text-6xl lg:text-7xl"
-              : "text-5xl sm:text-7xl lg:text-8xl"
+              : "text-4xl sm:text-5xl lg:text-6xl"
           }`}
         >
           <MaskReveal delay={0.15}>{title}</MaskReveal>

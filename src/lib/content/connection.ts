@@ -16,7 +16,7 @@ export async function checkSupabaseConnection(): Promise<ConnectionStatus> {
       auth: { persistSession: false },
       global: { fetch: (input, init) => fetch(input, { ...init, cache: "no-store", signal: AbortSignal.timeout(8000) }) },
     });
-    const tables = ["gallery_items", "videos", "reviews", "app_entries", "review_invitations"];
+    const tables = ["gallery_items", "reviews", "app_entries", "review_invitations"];
     const checks = await Promise.all([
       ...tables.map(async name => {
         try {
@@ -35,7 +35,7 @@ export async function checkSupabaseConnection(): Promise<ConnectionStatus> {
     return {
       state: ok ? "connected" : "error", checkedAt, checks,
       message: ok
-        ? "Connected. All five database tables and the public gallery bucket responded successfully. Test an upload and a review invitation to verify saving end to end."
+        ? "Connected. All four database tables and the public gallery bucket responded successfully. Test an upload and a review invitation to verify saving end to end."
         : "Connection check failed. Check the project URL and server key, ensure the project is active, and run schema.sql followed by managed-content.sql. Failed checks are listed below.",
     };
   } catch {

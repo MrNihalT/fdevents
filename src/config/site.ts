@@ -4,7 +4,7 @@
 export const site = {
   name: "FD Events",
   shortName: "FD Events",
-  tagline: "Timeless Celebrations, Crafted in the Hills of Wayanad",
+  tagline: "Event planning and catering in Wayanad",
   description:
     "FD Events is Wayanad's full-service event management team — weddings, engagements & receptions across Kerala, with catering, stage décor, mehandi, sound, cars and buses.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://fdevents.vercel.app").replace(/\/$/, ""),
@@ -13,13 +13,13 @@ export const site = {
   secondaryPhone: "+91 97785 48881",
   secondaryPhoneRaw: "+919778548881",
   whatsapp: "918590962100",
-  email: "hello@fdevents.in",
+  email: "fdevents100@gmail.com",
   address: {
-    street: "Main Road",
+    street: "", // Add the verified street address when confirmed.
     locality: "Kalpetta",
     region: "Kerala",
     district: "Wayanad",
-    postalCode: "673121",
+    postalCode: "",
     country: "IN",
   },
   geo: { latitude: 11.6085, longitude: 76.0827 },
@@ -37,11 +37,9 @@ export const site = {
   ],
   hours: "Mo-Su 08:00-21:00",
   instagramHandle: "fd_events.in",
-  // Replace the bare facebook.com / youtube.com links with the real pages when they exist.
+  // Add only verified business profile links.
   social: {
     instagram: "https://www.instagram.com/fd_events.in/",
-    facebook: "https://facebook.com/",
-    youtube: "https://youtube.com/",
   },
   defaultWhatsAppMessage:
     "Hello FD Events! I found you on your website and would like to enquire about an event. Please share the details.",
@@ -52,7 +50,7 @@ export const navLinks = [
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
   { href: "/albums", label: "Albums" },
-  { href: "/films", label: "Event Films" },
+  { href: "/films", label: "Event Reels" },
   { href: "/reviews", label: "Reviews" },
   { href: "/contact", label: "Contact" },
 ] as const;

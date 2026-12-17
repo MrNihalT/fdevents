@@ -2,6 +2,9 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { localProvider } from "./local";
 import { supabaseProvider } from "./supabase";
+import { optimizedImageUrl } from "@/lib/images";
+import sampleReviews from "../../../content/reviews.json";
+import referenceGallery from "../../../content/gallery.json";
 import type { ContentProvider } from "./types";
 
 export const usingSupabase = Boolean(
@@ -12,21 +15,15 @@ export const usingSupabase = Boolean(
 export const content: ContentProvider = usingSupabase ? supabaseProvider : localProvider;
 
 export const GALLERY_TAG = "gallery";
-export const VIDEOS_TAG = "videos";
 export const REVIEWS_TAG = "reviews";
 
 export async function getGallery() {
   "use cache";
   cacheLife("hours");
   cacheTag(GALLERY_TAG);
-  return content.listGallery();
-}
-
-export async function getVideos() {
-  "use cache";
-  cacheLife("hours");
-  cacheTag(VIDEOS_TAG);
-  return content.listVideos();
+  const items = await content.listGallery();
+  const references = new Set(referenceGallery.filter(item => item.isReference).map(item => item.imageUrl));
+  return items.map(item => ({ ...item, imageUrl: optimizedImageUrl(item.imageUrl), isReference: references.has(item.imageUrl) || item.imageUrl.startsWith("/images/") }));
 }
 
 export async function getReviews() {
@@ -35,22 +32,6 @@ export async function getReviews() {
   cacheTag(REVIEWS_TAG);
   const { getManagedContent } = await import("./managed");
   const [reviews, managed] = await Promise.all([content.listReviews(), getManagedContent()]);
-  return [...managed.reviews, ...reviews];
-}
-
-/** Accepts a full YouTube URL (watch, youtu.be, shorts, embed) or a bare ID. */
-export function parseYouTubeId(input: string): string | null {
-  const value = input.trim();
-  if (/^[\w-]{11}$/.test(value)) return value;
-  try {
-    const url = new URL(value);
-    if (url.hostname === "youtu.be") return url.pathname.slice(1, 12) || null;
-    if (url.hostname.endsWith("youtube.com")) {
-      const v = url.searchParams.get("v");
-      if (v) return v;
-      const match = url.pathname.match(/\/(?:shorts|embed|live)\/([\w-]{11})/);
-      if (match) return match[1];
-    }
-  } catch {}
-  return null;
+  const samples = new Set(sampleReviews.filter(review => review.id.startsWith("sample-")).map(review => review.quote));
+  return [...managed.reviews, ...reviews.filter(review => !review.id.startsWith("sample-") && !samples.has(review.quote))];
 }

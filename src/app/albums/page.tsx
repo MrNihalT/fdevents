@@ -10,7 +10,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Albums — Wedding & Event Photos, Wayanad",
   description:
-    "Browse photo albums of weddings, stage décor, catering spreads, dessert tables, mehandi nights and parties created by FD Events across Wayanad, Kerala.",
+    "Browse wedding, catering and stage-decoration images. Explore event styles and ask FD Events for recent work and arrangements available for your event.",
   path: "/albums",
   image: photo("photo-1465495976277-4387d4b0b4c6"),
   imageAlt: "Wedding rings and bridal bouquet",
@@ -26,7 +26,7 @@ export default async function AlbumsPage() {
         tag="Our albums"
         title={
           <>
-            Every celebration, <em>a story</em>
+            Wedding, catering & <em>event gallery</em>
           </>
         }
         image={photo("photo-1465495976277-4387d4b0b4c6")}
@@ -36,7 +36,7 @@ export default async function AlbumsPage() {
       <section className="mx-auto max-w-[90rem] px-6 py-28 sm:px-8">
         <Reveal>
           <SectionHeading tag="Browse by occasion" title={<>From our <em>albums</em></>}>
-            Tap any photograph to view it in full.
+            Tap a photograph to enlarge it. Reference photographs are included for style and menu ideas; ask our team for recent event work.
           </SectionHeading>
         </Reveal>
         {items.length ? (

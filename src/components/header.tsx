@@ -33,7 +33,7 @@ export function Header() {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,padding] duration-500 ${
           solid
-            ? "bg-cream/95 py-3 shadow-[0_1.5px_0_var(--color-ink)] backdrop-blur-md"
+            ? "bg-cream/95 py-3 shadow-[0_1px_0_var(--color-rule)] backdrop-blur-md"
             : "bg-gradient-to-b from-ink/55 to-transparent py-6"
         }`}
       >
@@ -50,14 +50,14 @@ export function Header() {
                   <li key={l.href}>
                     <Link
                       href={l.href}
-                      className={`relative font-mono text-[0.78rem] font-bold uppercase tracking-[0.12em] transition-colors ${
+                      className={`relative text-sm font-semibold tracking-normal transition-colors ${
                         solid ? "text-ink hover:text-wine" : "text-cream hover:text-mustard-soft"
                       } ${active ? (solid ? "text-wine!" : "text-mustard-soft!") : ""}`}
                     >
                       {l.label}
                       {active && (
                         <motion.span
-                          layoutId="nav-underline"
+                          aria-hidden="true"
                           className="absolute -bottom-1.5 left-0 right-0 h-[1.5px] bg-current"
                         />
                       )}

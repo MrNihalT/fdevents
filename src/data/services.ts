@@ -68,8 +68,8 @@ export const services: Service[] = [
     excerpt:
       "Authentic Kerala sadya, Malabar biryani, North Indian, South Indian and continental menus cooked fresh on site.",
     description: [
-      "Our kitchen team has served everything from intimate family functions to receptions of 3,000+ guests. We cook fresh, serve hot and keep the hygiene standards your guests expect.",
-      "Choose a traditional banana-leaf sadya with 26 dishes, a Malabar biryani feast, or a multi-cuisine spread tailored to your guest list.",
+      "Discuss your guest count, menu and venue with our catering team. Confirm the food preparation, service staff, serving times and equipment needed for your event.",
+      "Choose a traditional banana-leaf sadya with a menu agreed for your guests, a Malabar biryani feast, or a multi-cuisine spread tailored to your guest list.",
     ],
     features: [
       "Traditional Kerala sadya on banana leaf",
@@ -237,7 +237,7 @@ export const services: Service[] = [
       "Professional sound systems, wireless mics, line arrays, stage lights and generator backup.",
     description: [
       "Crystal-clear sound and beautiful lighting, operated by experienced technicians. We supply everything from a simple PA system for a family function to concert-grade line arrays.",
-      "Warm fairy lights, moving heads and uplighting give your venue a magical glow after sunset.",
+      "Discuss lighting for the stage, guest seating, entrances and outdoor areas, along with the venue’s power supply and timings.",
     ],
     features: [
       "PA & line-array sound systems",

@@ -162,24 +162,16 @@ export async function reelAction(
 ): Promise<FormState> {
   try {
     await admin();
-    const title = text(f, "title"),
-      shortcode = parseInstagramShortcode(text(f, "url")),
-      description = text(f, "description");
-    if (!title || title.length > 120 || !shortcode || description.length > 500)
-      throw new Error(
-        "Add a title and a valid public Instagram reel/post link. Paste the link, not iframe code.",
-      );
-    await saveEntry("reel", {
-      id: randomUUID(),
-      title,
-      shortcode,
-      description,
-    });
+    const shortcode = parseInstagramShortcode(text(f, "url"));
+    if (!shortcode) throw new Error("Paste a valid public Instagram reel URL.");
+    const existing = await listEntries("reel");
+    if (existing.some(entry => "shortcode" in entry.payload && entry.payload.shortcode === shortcode)) throw new Error("This reel is already in the showcase.");
+    await saveEntry("reel", { id: randomUUID(), shortcode, url: `https://www.instagram.com/reel/${shortcode}/` });
     refresh();
     return {
       ok: true,
       message:
-        "Instagram reel added to Event Films. Private or non-embeddable posts may need to be viewed on Instagram.",
+        "Reel card added. Visitors can open the reel directly on Instagram.",
     };
   } catch (e) {
     return error(e);

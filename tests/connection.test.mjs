@@ -35,8 +35,8 @@ test("connected requires every database table and the public image bucket", asyn
   const check = probe();
   const result = await check.run();
   assert.equal(result.state, "connected");
-  assert.equal(result.checks.length, 6);
-  assert.equal(check.requests(), 6);
+  assert.equal(result.checks.length, 5);
+  assert.equal(check.requests(), 5);
 });
 test("a missing managed table cannot produce a false healthy result", async () => {
   const result = await probe({ tableError: "review_invitations" }).run();

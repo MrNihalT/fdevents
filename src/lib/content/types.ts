@@ -1,4 +1,5 @@
 export type GalleryItem = {
+  isReference?: boolean;
   id: string;
   title: string;
   category: string;

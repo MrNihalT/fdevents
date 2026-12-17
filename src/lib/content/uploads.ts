@@ -18,7 +18,7 @@ export async function optimiseUpload(file: File): Promise<File> {
         fit: "inside",
         withoutEnlargement: true,
       })
-      .webp({ quality: 82 })
+      .webp({ quality: 82, effort: 5 })
       .toBuffer();
     return new File([new Uint8Array(image)], "event-photo.webp", {
       type: "image/webp",

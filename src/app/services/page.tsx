@@ -13,8 +13,8 @@ export const metadata = pageMetadata({
   description:
     "Weddings, catering, stage décor, buffet & Islamic counters, dessert tables, mehandi, song team, sound, premium cars, bus rental and security — all in Wayanad.",
   path: "/services",
-  image: photo("photo-1519225421980-715cb0215aed"),
-  imageAlt: "Floral table styling at a wedding reception",
+  image: photo("photo-1745573673583-a51f665ae48e"),
+  imageAlt: "Floral wedding stage with ivory and gold decoration",
   keywords: ["event management services Wayanad", "wedding services Kerala", "catering and decoration Wayanad"],
 });
 
@@ -29,8 +29,8 @@ export default async function ServicesPage() {
             Everything your celebration <em>deserves</em>
           </>
         }
-        image={photo("photo-1519225421980-715cb0215aed")}
-        imageAlt="Floral table styling at a wedding reception"
+        image={photo("photo-1745573673583-a51f665ae48e")}
+        imageAlt="Floral wedding stage with ivory and gold decoration"
         crumbs={[{ name: "Services", path: "/services" }]}
       />
       <section className="paper-section py-28">
@@ -40,10 +40,10 @@ export default async function ServicesPage() {
               Book a complete event package or pick only what you need — each one handled by our own team.
             </SectionHeading>
           </Reveal>
-          <Stagger className="grid gap-x-10 gap-y-20 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <Stagger className="grid items-stretch gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {services.map((s, i) => (
-              <StaggerItem key={s.slug}>
-                <ServiceCard service={s} index={i} />
+              <StaggerItem key={s.slug} className="flex h-full">
+                <ServiceCard service={s} index={i} sizes="(min-width:1280px) 22vw, (min-width:1024px) 30vw, (min-width:640px) 45vw, 90vw" />
               </StaggerItem>
             ))}
           </Stagger>

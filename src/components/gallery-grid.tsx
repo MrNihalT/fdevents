@@ -37,14 +37,14 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
   return (
     <div>
       {categories.length > 2 && (
-        <div role="tablist" aria-label="Albums" className="mb-14 flex flex-wrap justify-center gap-x-8 gap-y-3">
+        <div role="group" aria-label="Filter albums" className="mb-14 flex flex-wrap justify-center gap-x-8 gap-y-3">
           {categories.map((c) => (
             <button
               key={c}
-              role="tab"
-              aria-selected={active === c}
+
+              aria-pressed={active === c}
               onClick={() => setActive(c)}
-              className={`relative pb-1.5 font-mono text-sm uppercase tracking-[0.12em] transition-colors ${
+              className={`relative min-h-11 px-2 text-base transition-colors ${
                 active === c ? "text-wine" : "text-muted hover:text-ink"
               }`}
             >
@@ -120,7 +120,7 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
                 alt={current.title}
                 width={1600}
                 height={1100}
-                quality={90}
+                quality={85}
                 sizes="90vw"
                 className="h-auto max-h-[80vh] w-auto object-contain"
               />

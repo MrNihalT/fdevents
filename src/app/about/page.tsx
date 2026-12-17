@@ -12,10 +12,10 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "About FD Events — Wedding Planners in Wayanad",
   description:
-    "Meet FD Events: a Wayanad team of planners, chefs, decorators, mehandi artists, musicians and drivers creating graceful weddings and celebrations for years.",
+    "Learn about FD Events, an event-management and catering team in Wayanad. Discuss wedding planning, décor, food, music and guest arrangements.",
   path: "/about",
-  image: photo("photo-1583939003579-730e3918a45a"),
-  imageAlt: "Couple celebrating with guests at a wedding",
+  image: photo("photo-1745573673043-43a4f3b91466"),
+  imageAlt: "Floral entrance and decorated event venue",
   keywords: ["about FD Events", "wedding planners Wayanad", "event management company Kalpetta"],
 });
 
@@ -28,11 +28,11 @@ export default function AboutPage() {
         tag="Our story"
         title={
           <>
-            Celebrations with a <em>Kerala heart</em>
+            Event planning, <em>based in Wayanad</em>
           </>
         }
-        image={photo("photo-1583939003579-730e3918a45a")}
-        imageAlt="Couple celebrating with guests at a wedding"
+        image={photo("photo-1745573673043-43a4f3b91466")}
+        imageAlt="Floral entrance and decorated event venue"
         crumbs={[{ name: "About", path: "/about" }]}
       />
 
@@ -40,7 +40,7 @@ export default function AboutPage() {
         <Reveal>
           <p className="tag">Rooted in Wayanad</p>
           <h2 className="display mt-6 text-5xl sm:text-6xl">
-            Years of <em>graceful</em> celebrations
+            The arrangements behind <em>your event</em>
           </h2>
           <p className="mt-8 text-muted">{about.introduction}</p>
           <p className="mt-5 text-muted">{about.services}</p>
@@ -55,7 +55,7 @@ export default function AboutPage() {
             "photo-1493225457124-a3eb161ffa5f",
             "photo-1631295868223-63265b40d9e4",
           ].map((id, i) => (
-            <div key={id} className={`stamp ${i % 2 ? "translate-y-12 rotate-2" : "-rotate-2"}`}>
+            <div key={id} className={`stamp ${i % 2 ? "" : ""}`}>
               <div className="relative aspect-[3/4] overflow-hidden">
                 <Image src={img(id)} alt="" fill quality={85} sizes="(min-width: 1024px) 22vw, 45vw" className="film object-cover" />
               </div>
@@ -67,8 +67,8 @@ export default function AboutPage() {
       <section className="paper-section py-24">
         <div className="mx-auto grid max-w-[90rem] gap-16 px-6 sm:px-8 lg:grid-cols-2">
           {[
-            { title: "Our Specialities", items: specialities },
-            { title: "Why Choose FD", items: reasonsToChoose },
+            { title: "What we arrange", items: specialities },
+            { title: "What to discuss with us", items: reasonsToChoose },
           ].map(({ title, items }) => (
             <Reveal key={title}>
               <h2 className="display text-4xl text-wine sm:text-5xl">{title}</h2>
@@ -88,9 +88,9 @@ export default function AboutPage() {
       <section className="wine-section py-28 lg:py-36">
         <div className="mx-auto max-w-[90rem] px-6 sm:px-8">
           <Reveal>
-            <SectionHeading tag="Our working process" title={<>Five steps to a <em>memorable</em> celebration</>} light />
+            <SectionHeading tag="Our working process" title={<>From enquiry to <em>event day</em></>} light />
           </Reveal>
-          <Stagger className="grid gap-12 sm:grid-cols-2 lg:grid-cols-5">
+          <Stagger className="grid gap-12 sm:grid-cols-2 lg:grid-cols-3">
             {workingProcess.map((s, i) => (
               <StaggerItem key={s.title} className="border-t-[1.5px] border-cream/40 pt-8">
                 <span className="font-mono text-sm text-mustard-soft">Nº {String(i + 1).padStart(2, "0")}</span>

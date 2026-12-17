@@ -1,0 +1,7 @@
+export const homeFaqs = [
+  { q: "Can I book catering or décor on its own?", a: "Yes. You can enquire about a complete event or a single service, such as catering, stage decoration, sound or transport. Tell us what you already have arranged so the quotation covers only what you need." },
+  { q: "What should I send when asking for a quotation?", a: "Send the event date, venue or town, approximate guest count and the services you need. For catering, include your preferred menu and whether you want a buffet or seated service. We can then discuss availability and the scope of the work." },
+  { q: "Which places do you serve?", a: "FD Events is based in Wayanad. We take enquiries for Kalpetta, Sulthan Bathery, Mananthavady, Vythiri and nearby areas, as well as other parts of North Kerala. Share the venue to confirm travel and availability." },
+  { q: "What catering menus can I discuss with the team?", a: "Options include Kerala sadya, Malabar biryani, South Indian, North Indian and continental menus, with buffet, Arabian and dessert counters. Discuss your guests’ preferences, dietary requirements and service arrangements before confirming the menu." },
+  { q: "How do I compare event-management quotations?", a: "Compare the same guest count, menu, décor scope and timings. Ask whether transport, setup, service staff, equipment, taxes and cleanup are included. Confirm payment dates, cancellation terms and any additional charges in writing before booking." },
+];

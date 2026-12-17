@@ -27,7 +27,7 @@ export default async function ReviewsPage() {
         tag="Kind words"
         title={
           <>
-            Loved by <em>families</em> across Wayanad
+            Reviews from <em>our customers</em>
           </>
         }
         image={photo("photo-1511285560929-80b456fea0bc")}
@@ -37,7 +37,7 @@ export default async function ReviewsPage() {
       <section className="paper-section py-28">
         <div className="mx-auto max-w-[90rem] px-6 sm:px-8">
           <Reveal>
-            <SectionHeading tag="Client reviews" title={<>Their words, <em>our pride</em></>} />
+            <SectionHeading tag="Client reviews" title={<>Customer <em>feedback</em></>} />
           </Reveal>
           {reviews.length ? (
             <Stagger className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
@@ -48,7 +48,7 @@ export default async function ReviewsPage() {
               ))}
             </Stagger>
           ) : (
-            <p className="text-center text-muted">Reviews are coming soon.</p>
+            <p className="text-center text-muted">Customer reviews will appear here after approval. If you have held an event with us, ask the team for your review code.</p>
           )}
         </div>
       </section>

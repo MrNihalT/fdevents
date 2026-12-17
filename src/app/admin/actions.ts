@@ -2,7 +2,7 @@
 
 import { updateTag } from "next/cache";
 import { isAdmin, signIn, signOut } from "@/lib/auth";
-import { GALLERY_TAG, REVIEWS_TAG, VIDEOS_TAG, content, parseYouTubeId } from "@/lib/content";
+import { GALLERY_TAG, REVIEWS_TAG, content } from "@/lib/content";
 import { galleryCategories } from "@/lib/content/types";
 
 export type FormState = { ok?: boolean; message?: string; code?: string };
@@ -49,28 +49,6 @@ export async function deletePhotoAction(id: string) {
   await requireAdmin();
   await content.deleteGalleryItem(id);
   updateTag(GALLERY_TAG);
-}
-
-export async function addVideoAction(_: FormState, form: FormData): Promise<FormState> {
-  try {
-    await requireAdmin();
-    const title = text(form, "title");
-    const youtubeId = parseYouTubeId(text(form, "url"));
-    if (!title) return { message: "Please add a title." };
-    if (!youtubeId) return { message: "That doesn't look like a YouTube link." };
-
-    await content.addVideo({ title, youtubeId, description: text(form, "description") || undefined });
-    updateTag(VIDEOS_TAG);
-    return { ok: true, message: "Video added." };
-  } catch (e) {
-    return { message: (e as Error).message };
-  }
-}
-
-export async function deleteVideoAction(id: string) {
-  await requireAdmin();
-  await content.deleteVideo(id);
-  updateTag(VIDEOS_TAG);
 }
 
 export async function addReviewAction(_: FormState, form: FormData): Promise<FormState> {

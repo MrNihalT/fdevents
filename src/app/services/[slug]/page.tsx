@@ -72,7 +72,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                 src={service.image}
                 alt={service.title}
                 fill
-                quality={90}
+                quality={85}
                 sizes="(min-width: 1024px) 35vw, 90vw"
                 className="film object-cover"
               />

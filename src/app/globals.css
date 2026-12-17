@@ -6,22 +6,22 @@
  * the colours of old wedding cards, cinema tickets and letterpress posters.
  */
 @theme {
-  --color-cream: #f4ebdb;
-  --color-parchment: #eadcc1;
-  --color-card: #fbf6ec;
-  --color-rule: #d3bf9d;
-  --color-ink: #2d2019;
-  --color-muted: #75604e;
-  --color-wine: #6e2432;
-  --color-wine-deep: #43141e;
-  --color-mustard: #b8862b;
-  --color-mustard-soft: #e4b860;
+  --color-cream: #faf8f4;
+  --color-parchment: #f2eee7;
+  --color-card: #ffffff;
+  --color-rule: #d9d0c5;
+  --color-ink: #29231f;
+  --color-muted: #635b53;
+  --color-wine: #692f3e;
+  --color-wine-deep: #38222b;
+  --color-mustard: #947348;
+  --color-mustard-soft: #dfc8a5;
   --color-whatsapp: #1f9e55;
 
   --font-display: var(--font-bodoni), "Didot", Georgia, serif;
   --font-accent: var(--font-bodoni), "Didot", Georgia, serif;
-  --font-serif: var(--font-lora), Georgia, serif;
-  --font-mono: var(--font-courier), "Courier New", monospace;
+  --font-serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --font-mono: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
 
   --animate-marquee: marquee 45s linear infinite;
   --animate-spin-slow: spin 28s linear infinite;
@@ -89,18 +89,6 @@ body {
   line-height: 1.75;
 }
 
-/* Paper grain over everything, like an old print */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 100;
-  opacity: 0.09;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.22 0 0 0 0 0.12 0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-}
-
 ::selection {
   background: var(--color-wine);
   color: var(--color-cream);
@@ -133,13 +121,13 @@ body::before {
     align-items: center;
     gap: 0.6rem;
     font-family: var(--font-mono);
-    font-size: 0.78rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    font-size: 0.875rem;
+    letter-spacing: 0.035em;
+    text-transform: none;
     color: var(--color-wine);
   }
   .tag::before {
-    content: "✺";
+    content: none;
     color: var(--color-mustard);
     font-size: 1rem;
     letter-spacing: 0;
@@ -155,33 +143,16 @@ body::before {
 
   /* ---------- Surfaces ---------- */
 
-  .paper-section {
-    background-color: var(--color-parchment);
-    background-image:
-      radial-gradient(ellipse at 15% 10%, rgb(255 250 240 / 0.55), transparent 50%),
-      radial-gradient(ellipse at 85% 90%, rgb(140 95 40 / 0.14), transparent 55%);
-  }
-
-  /* Deep wine with a halftone print dot — never flat black */
-  .wine-section {
-    background-color: var(--color-wine-deep);
-    background-image:
-      radial-gradient(rgb(255 230 190 / 0.06) 1px, transparent 1.4px),
-      radial-gradient(ellipse at 20% 0%, rgb(160 60 70 / 0.55), transparent 55%),
-      radial-gradient(ellipse at 90% 100%, rgb(110 36 50 / 0.9), transparent 60%);
-    background-size:
-      7px 7px,
-      auto,
-      auto;
-    color: var(--color-cream);
-  }
+  .paper-section { background: var(--color-parchment); }
+  .wine-section { background: var(--color-wine-deep); color: var(--color-cream); }
 
   /* Retro card: ink border with an offset print shadow */
   .card-retro {
     position: relative;
     background: var(--color-card);
-    border: 1.5px solid var(--color-ink);
-    box-shadow: 6px 6px 0 var(--color-mustard);
+    border: 1px solid var(--color-rule);
+    box-shadow: none;
+    border-radius: 12px;
   }
 
   /* Postage-stamp frame with perforated edges around a photo */
@@ -215,12 +186,12 @@ body::before {
     gap: 0.6rem;
     padding: 0.95rem 1.7rem;
     font-family: var(--font-mono);
-    font-size: 0.8rem;
+    font-size: 1rem;
     font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    border: 1.5px solid var(--color-ink);
-    box-shadow: 4px 4px 0 var(--btn-shadow, var(--color-ink));
+    letter-spacing: 0.015em;
+    text-transform: none;
+    border: 1px solid var(--color-rule);
+    box-shadow: none;
     transition:
       transform 0.2s,
       box-shadow 0.2s,
@@ -228,12 +199,12 @@ body::before {
       color 0.3s;
   }
   .btn:hover {
-    transform: translate(2px, 2px);
-    box-shadow: 2px 2px 0 var(--btn-shadow, var(--color-ink));
+    transform: translateY(-1px);
+    box-shadow: none;
   }
   .btn:active {
-    transform: translate(4px, 4px);
-    box-shadow: 0 0 0 var(--btn-shadow, var(--color-ink));
+    transform: translateY(0);
+    box-shadow: none;
   }
   .btn-wine {
     background: var(--color-wine);
@@ -264,10 +235,10 @@ body::before {
   /* Underlined typewriter link */
   .link-line {
     font-family: var(--font-mono);
-    font-size: 0.8rem;
+    font-size: 1rem;
     font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    letter-spacing: 0.015em;
+    text-transform: none;
     background: linear-gradient(currentColor, currentColor) left bottom / 100% 1.5px no-repeat;
     padding-bottom: 0.3rem;
     transition: background-size 0.4s;
@@ -280,7 +251,7 @@ body::before {
     width: 100%;
     background: transparent;
     border: 0;
-    border-bottom: 1.5px dashed var(--color-rule);
+    border-bottom: 1px solid var(--color-rule);
     padding: 0.65rem 0;
     font-size: 1.05rem;
     color: var(--color-ink);
@@ -299,8 +270,8 @@ body::before {
     display: block;
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    letter-spacing: 0.015em;
+    text-transform: none;
     color: var(--color-muted);
   }
 }
@@ -313,3 +284,27 @@ body::before {
     animation: none !important;
   }
 }
+
+/* Clear controls and restrained surfaces for visitors of every age. */
+.btn { min-height: 48px; border-radius: 6px; }
+.btn-outline { border: 1px solid var(--color-wine); }
+.stamp { border-radius: 12px; box-shadow: none; clip-path: none; filter: none; padding: 0; background: transparent; }
+.film { filter: none; }
+:focus-visible { outline: 3px solid var(--color-wine); outline-offset: 4px; }
+.on-dark :focus-visible { outline-color: var(--color-mustard-soft); }
+.field:focus-visible { outline-offset: 3px; }
+[id] { scroll-margin-top: 100px; }
+@media (hover: none) { .group .opacity-0 { opacity: 1; } }
+
+.group:hover .film { filter: none; }
+
+/* A quiet portrait carousel: the selected reel sits forward of its neighbours. */
+.reel-showcase { --reel-step: clamp(260px, 32vw, 350px); }
+.reel-stage { position: relative; height: 590px; overflow: hidden; touch-action: pan-y; }
+.reel-slide { position: absolute; left: 50%; top: 10px; width: 320px; height: 569px; transform-origin: center; transition: transform 450ms ease, opacity 450ms ease; }
+@media (max-width: 639px) {
+  .reel-showcase { --reel-step: 76vw; }
+  .reel-stage { height: calc(72vw * 16 / 9 + 20px); max-height: 590px; }
+  .reel-slide { width: 72vw; max-width: 320px; height: auto; aspect-ratio: 9 / 16; }
+}
+@media (prefers-reduced-motion: reduce) { .reel-slide { transition: none; } }

@@ -25,7 +25,7 @@ export const metadata = pageMetadata({
 export default async function ContactPage() {
   const services = await getAllServices();
   const { address } = site;
-  const mapQuery = encodeURIComponent(`${address.street}, ${address.locality}, ${address.district}, ${address.region} ${address.postalCode}`);
+  const mapQuery = encodeURIComponent([address.street, address.locality, address.district, address.region, address.postalCode].filter(Boolean).join(", "));
 
   const details = [
     { icon: PhoneIcon, label: "Call us", value: site.phone, href: `tel:${site.phoneRaw}` },
@@ -34,8 +34,8 @@ export default async function ContactPage() {
     { icon: MailIcon, label: "Email", value: site.email, href: `mailto:${site.email}` },
     {
       icon: PinIcon,
-      label: "Visit",
-      value: `${address.street}, ${address.locality}, ${address.district}, ${address.region} ${address.postalCode}`,
+      label: "Based in",
+      value: [address.street, address.locality, address.district, address.region, address.postalCode].filter(Boolean).join(", "),
     },
     { icon: ClockIcon, label: "Hours", value: "Every day · 8 AM – 9 PM" },
   ];
@@ -47,7 +47,7 @@ export default async function ContactPage() {
         tag="Get in touch"
         title={
           <>
-            Let&apos;s plan something <em>beautiful</em>
+            Talk to us about <em>your event</em>
           </>
         }
         image={photo("photo-1519741497674-611481863552")}
@@ -59,7 +59,7 @@ export default async function ContactPage() {
         <Reveal>
           <p className="tag">Contact details</p>
           <h2 className="display mt-6 text-5xl">
-            We&apos;re just a <em>message</em> away
+            Call, WhatsApp or <em>email us</em>
           </h2>
           <ul className="mt-12 divide-y divide-rule border-y border-rule">
             {details.map(({ icon: Icon, label, value, href, external }) => {
@@ -104,11 +104,11 @@ export default async function ContactPage() {
       <section className="px-6 sm:px-8">
         <Reveal className="relative mx-auto max-w-[90rem]">
           <iframe
-            title={`Map showing ${site.name}, ${address.locality}`}
+            title={`Map of ${address.locality}, ${address.district} — service area`}
             src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            className="aspect-[4/3] w-full [filter:sepia(0.35)_saturate(0.8)] sm:aspect-[21/9]"
+            className="aspect-[4/3] w-full rounded-xl sm:aspect-[21/9]"
           />
         </Reveal>
       </section>

@@ -40,14 +40,12 @@ export function siteJsonLd() {
         paymentAccepted: "Cash, UPI, Bank transfer",
         address: {
           "@type": "PostalAddress",
-          streetAddress: address.street,
+          ...(address.street ? { streetAddress: address.street } : {}),
           addressLocality: address.locality,
           addressRegion: address.region,
-          postalCode: address.postalCode,
+          ...(address.postalCode ? { postalCode: address.postalCode } : {}),
           addressCountry: address.country,
         },
-        geo: { "@type": "GeoCoordinates", ...site.geo },
-        hasMap: `https://www.google.com/maps?q=${site.geo.latitude},${site.geo.longitude}`,
         openingHoursSpecification: {
           "@type": "OpeningHoursSpecification",
           dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
@@ -94,7 +92,7 @@ export function serviceJsonLd(s: Service) {
     name: s.title,
     serviceType: s.name,
     description: s.excerpt,
-    image: `${site.url}${s.image}`,
+    image: s.image.startsWith("/") ? `${site.url}${s.image}` : s.image,
     url: `${site.url}/services/${s.slug}`,
     provider: { "@id": businessId },
     areaServed: site.areaServed.map((name) => ({ "@type": "Place", name })),
@@ -146,17 +144,16 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
   };
 }
 
-export function imageGalleryJsonLd(items: { title: string; imageUrl: string; category: string }[]) {
+export function imageGalleryJsonLd(items: { title: string; imageUrl: string; category: string; isReference?: boolean }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "ImageGallery",
     name: `${site.name} albums`,
     url: `${site.url}/albums`,
-    author: { "@id": businessId },
     image: items.map((i) => ({
       "@type": "ImageObject",
       contentUrl: i.imageUrl.startsWith("/") ? `${site.url}${i.imageUrl}` : i.imageUrl,
-      caption: i.title,
+      caption: i.isReference ? `Reference photograph: ${i.title}` : i.title,
       keywords: i.category,
     })),
   };

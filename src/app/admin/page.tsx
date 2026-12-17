@@ -24,18 +24,17 @@ import {
   revokeInvitationAction,
   togglePromotionAction,
 } from "./managed-actions";
+import { instagramPreviewsConfigured } from "@/lib/content/instagram";
 import { ConnectionPanel } from "./connection-panel";
 import { galleryCategories } from "@/lib/content/types";
 import {
   deletePhotoAction,
   deleteReviewAction,
-  deleteVideoAction,
   logoutAction,
 } from "./actions";
 import {
   AddPhotoForm,
   AddReviewForm,
-  AddVideoForm,
   DeleteButton,
   LoginForm,
 } from "./forms";
@@ -75,16 +74,14 @@ async function AdminContent() {
 
   const results = await Promise.allSettled([
     content.listGallery(),
-    content.listVideos(),
     content.listReviews(),
     listEntries(),
     getInvitations(),
   ]);
   const photos = results[0].status === "fulfilled" ? results[0].value : [];
-  const videos = results[1].status === "fulfilled" ? results[1].value : [];
-  const reviews = results[2].status === "fulfilled" ? results[2].value : [];
-  const entries = results[3].status === "fulfilled" ? results[3].value : [];
-  const invitations = results[4].status === "fulfilled" ? results[4].value : [];
+  const reviews = results[1].status === "fulfilled" ? results[1].value : [];
+  const entries = results[2].status === "fulfilled" ? results[2].value : [];
+  const invitations = results[3].status === "fulfilled" ? results[3].value : [];
   const readFailed = results.some(result => result.status === "rejected");
 
   return (
@@ -97,7 +94,7 @@ async function AdminContent() {
           <strong className="text-ink">
             {usingSupabase ? "Supabase configured (see live test above)" : "Local files (content/)"}
           </strong>{" "}
-          · {photos.length} photos · {videos.length} films · {reviews.length}{" "}
+          · {photos.length} photos · {entries.filter(entry => entry.kind === "reel").length} reels · {reviews.length}{" "}
           reviews
         </span>
         <form action={logoutAction}>
@@ -281,7 +278,8 @@ async function AdminContent() {
       <section id="media" className="scroll-mt-28 grid gap-8 lg:grid-cols-2">
         <ReelForm />
         <div>
-          <h2 className="display mb-6 text-3xl">Instagram work reels</h2>
+          <h2 className="display mb-4 text-3xl">Instagram work reels</h2>
+          <p className="mb-6 text-sm text-muted">{instagramPreviewsConfigured() ? "Instagram preview credentials are configured. Previews load for matching posts from the connected account." : "Reel links work now. To show automatic video previews, connect the professional Instagram account using the server settings documented in README."}</p>
           <ul className="space-y-4">
             {entries
               .filter((e) => e.kind === "reel")
@@ -289,7 +287,7 @@ async function AdminContent() {
                 const r = e.payload as Reel;
                 return (
                   <li key={e.id} className="card-retro p-5">
-                    <h3 className="display text-2xl">{r.title}</h3>
+                    <p className="break-all text-sm text-ink">https://www.instagram.com/reel/{r.shortcode}/</p>
                     <a
                       href={`https://www.instagram.com/reel/${r.shortcode}/`}
                       target="_blank"
@@ -301,7 +299,7 @@ async function AdminContent() {
                     <div>
                       <DeleteButton
                         action={removeEntryAction.bind(null, e.id)}
-                        label={r.title}
+                        label={`Instagram reel ${r.shortcode}`}
                       />
                     </div>
                   </li>
@@ -312,7 +310,6 @@ async function AdminContent() {
       </section>
       <div className="grid gap-10 lg:grid-cols-2">
         <AddPhotoForm categories={[...galleryCategories]} />
-        <AddVideoForm />
       </div>
       <AddReviewForm />
 
@@ -343,37 +340,6 @@ async function AdminContent() {
         </ul>
       </div>
 
-      <div>
-        <h2 className="display mb-6 text-3xl">Event films ({videos.length})</h2>
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {videos.map((v) => (
-            <li key={v.id} className="flex gap-3 bg-parchment p-2">
-              <Image
-                src={`https://i.ytimg.com/vi/${v.youtubeId}/mqdefault.jpg`}
-                alt=""
-                width={160}
-                height={90}
-                className="h-[68px] w-[120px] shrink-0 object-cover"
-              />
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm">{v.title}</p>
-                <a
-                  href={`https://youtu.be/${v.youtubeId}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs text-wine underline"
-                >
-                  youtu.be/{v.youtubeId}
-                </a>
-                <DeleteButton
-                  action={deleteVideoAction.bind(null, v.id)}
-                  label={v.title}
-                />
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
 
       <div>
         <h2 className="display mb-6 text-3xl">Reviews ({reviews.length})</h2>

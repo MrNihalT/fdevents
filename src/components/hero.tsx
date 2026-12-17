@@ -54,14 +54,15 @@ export function Hero({ promotion }: { promotion?: Promotion | null }) {
   const [index, setIndex] = useState(0);
   // Slides mount one step ahead of the one on screen, so the next photo is
   // already decoded when it fades in, without loading all four up front.
-  const [mounted, setMounted] = useState(2);
+  const [mounted, setMounted] = useState(1);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "10%"]);
   const fade = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
 
   const show = (i: number) => {
+    setPaused(true);
     setIndex(i);
-    setMounted((m) => Math.max(m, i + 2));
+    setMounted((m) => Math.max(m, i + 1));
   };
 
   useEffect(() => {
@@ -69,7 +70,7 @@ export function Hero({ promotion }: { promotion?: Promotion | null }) {
     const t = setTimeout(() => {
       const next = (index + 1) % slides.length;
       setIndex(next);
-      setMounted((m) => Math.max(m, next + 2));
+      setMounted((m) => Math.max(m, next + 1));
     }, DURATION);
     return () => clearTimeout(t);
   }, [index, inView, paused, reduce, slides.length]);
@@ -116,7 +117,7 @@ export function Hero({ promotion }: { promotion?: Promotion | null }) {
                 fetchPriority={i === 0 ? "high" : "low"}
                 quality={85}
                 sizes="(min-width: 1024px) min(34vw, 33rem), 100vw"
-                className={`object-cover ${s.position} ${i === index ? "animate-kenburns" : ""}`}
+                className={`object-cover ${s.position} ${i === index ? "motion-safe:animate-kenburns" : ""}`}
               />
             </div>
           ))}
@@ -172,19 +173,19 @@ export function Hero({ promotion }: { promotion?: Promotion | null }) {
       >
         <div className="on-dark max-w-4xl text-cream lg:max-w-[50%] xl:max-w-[54%]">
           {/* The page's real H1 carries the search phrase; the big line below is the visual headline. */}
-          <motion.h1
+          <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.3, ease }}
-            className="tag mb-5 max-w-md text-[0.7rem] leading-relaxed sm:mb-6 sm:max-w-none sm:text-[0.78rem]"
+            className="tag mb-5 max-w-md text-sm leading-relaxed sm:mb-6 sm:max-w-none"
           >
-            {seasonal ? promotion.season || "In season" : "Event management & catering in Wayanad, Kerala"}
-          </motion.h1>
-          <p className="display text-[2.4rem] sm:text-5xl lg:text-[3.8rem] xl:text-[4.6rem]">
+            {seasonal ? promotion.season || "In season" : "FD Events · Wayanad, Kerala"}
+          </motion.p>
+          <h1 className="display text-[2.3rem] sm:text-5xl lg:text-[3.5rem] xl:text-[4.1rem]">
             {seasonal ? promotion.heading : [
-              { text: "Celebrations,", em: false },
-              { text: "beautifully", em: true },
-              { text: "remembered.", em: false },
+              { text: "Event management ", em: false },
+              { text: "& catering ", em: true },
+              { text: "in Wayanad.", em: false },
             ].map((w, i) => (
               <span key={w.text} className="block overflow-hidden pb-1">
                 <motion.span
@@ -197,14 +198,14 @@ export function Hero({ promotion }: { promotion?: Promotion | null }) {
                 </motion.span>
               </span>
             ))}
-          </p>
+          </h1>
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 1.05, ease }}
             className={`mt-6 max-w-lg text-cream/85 ${seasonal ? "text-base" : "hidden text-lg sm:block"}`}
           >
-            {seasonal ? promotion.details : <>Weddings, receptions, catering and every detail in between — planned with thoughtful care by {site.name}.</>}
+            {seasonal ? promotion.details : <>Plan your wedding, reception or family event with {site.name}. Tell us your date, venue and guest count to get started.</>}
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 16 }}

@@ -6,7 +6,6 @@ import { whatsappLink } from "@/lib/whatsapp";
 import { ClockIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "./icons";
 import { InstallApp } from "./pwa";
 import { Logo } from "./logo";
-import { Seal } from "./ornament";
 import { SocialLinks } from "./social";
 
 export async function Footer() {
@@ -18,8 +17,8 @@ export async function Footer() {
       <div className="mx-auto grid max-w-[90rem] items-center gap-12 px-6 pb-20 pt-24 sm:px-8 lg:grid-cols-[1fr_auto]">
         <div>
           <p className="tag">Let&apos;s celebrate together</p>
-          <h2 className="display mt-6 max-w-4xl text-5xl text-cream sm:text-7xl lg:text-8xl">
-            Your story, <em>beautifully</em> told.
+          <h2 className="display mt-6 max-w-4xl text-4xl text-cream sm:text-5xl">
+            Tell us about <em>your event.</em>
           </h2>
           <div className="mt-10 flex flex-col gap-4 sm:flex-row">
             <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp">
@@ -30,7 +29,6 @@ export async function Footer() {
             </a>
           </div>
         </div>
-        <Seal light className="relative hidden h-52 w-52 lg:block" />
       </div>
 
       <div className="mx-auto max-w-[90rem] px-6 sm:px-8">
@@ -65,6 +63,7 @@ export async function Footer() {
           </FooterList>
 
           <FooterList title="Explore">
+            <li><Link href="/planning-guide" className="text-cream/85 underline underline-offset-4">Event planning guide</Link></li>
             {navLinks.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="text-cream/75 transition-colors hover:text-mustard-soft">
@@ -80,7 +79,7 @@ export async function Footer() {
               <li className="flex gap-3">
                 <PinIcon className="mt-1 h-4 w-4 shrink-0 text-mustard-soft" />
                 <span>
-                  {address.street}, {address.locality},<br />
+                  {address.street && <>{address.street}, </>}{address.locality},<br />
                   {address.district}, {address.region} {address.postalCode}
                 </span>
               </li>

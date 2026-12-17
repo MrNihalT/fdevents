@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useRef, useTransition } from "react";
-import { addPhotoAction, addReviewAction, addVideoAction, loginAction, type FormState } from "./actions";
+import { addPhotoAction, addReviewAction, loginAction, type FormState } from "./actions";
 
 function Status({ state }: { state: FormState }) {
   if (!state.message) return null;
@@ -76,33 +76,6 @@ export function AddPhotoForm({ categories }: { categories: string[] }) {
       <Status state={state} />
       <button disabled={pending} className="btn btn-wine w-full disabled:opacity-60">
         {pending ? "Uploading…" : "Add photo"}
-      </button>
-    </form>
-  );
-}
-
-export function AddVideoForm() {
-  const [state, action, pending] = useActionState(addVideoAction, {});
-  const ref = useResetOnSuccess(state);
-
-  return (
-    <form ref={ref} action={action} className="card-retro space-y-6 bg-cream p-8">
-      <h2 className="display text-3xl">Add a YouTube video</h2>
-      <label className="block">
-        <Label>YouTube link *</Label>
-        <input name="url" required className="field" placeholder="https://youtu.be/… or https://www.youtube.com/watch?v=…" />
-      </label>
-      <label className="block">
-        <Label>Title *</Label>
-        <input name="title" required className="field" placeholder="e.g. Afrah & Aslam — Wedding Highlights" />
-      </label>
-      <label className="block">
-        <Label>Short description</Label>
-        <textarea name="description" rows={3} className="field" />
-      </label>
-      <Status state={state} />
-      <button disabled={pending} className="btn btn-wine w-full disabled:opacity-60">
-        {pending ? "Saving…" : "Add video"}
       </button>
     </form>
   );

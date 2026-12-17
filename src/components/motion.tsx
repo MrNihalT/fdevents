@@ -1,6 +1,5 @@
 "use client";
 
-import Lenis from "lenis";
 import {
   animate,
   motion,
@@ -9,7 +8,6 @@ import {
   useMotionValue,
   useReducedMotion,
   useScroll,
-  useSpring,
   useTransform,
 } from "motion/react";
 import { useEffect, useRef, type ReactNode } from "react";
@@ -23,40 +21,8 @@ const ease = [0.22, 1, 0.36, 1] as const;
 export function MotionProvider({ children }: { children: ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
-      <SmoothScroll />
-      <ScrollProgress />
       {children}
     </MotionConfig>
-  );
-}
-
-function SmoothScroll() {
-  const reduce = useReducedMotion();
-  useEffect(() => {
-    if (reduce) return;
-    const lenis = new Lenis({ duration: 1.15, smoothWheel: true, anchors: { offset: -80 } });
-    let frame = requestAnimationFrame(function raf(time) {
-      lenis.raf(time);
-      frame = requestAnimationFrame(raf);
-    });
-    return () => {
-      cancelAnimationFrame(frame);
-      lenis.destroy();
-    };
-  }, [reduce]);
-  return null;
-}
-
-/** Thin mustard line at the very top that fills as you scroll. */
-function ScrollProgress() {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
-  return (
-    <motion.div
-      aria-hidden="true"
-      style={{ scaleX }}
-      className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-mustard"
-    />
   );
 }
 
@@ -96,8 +62,8 @@ export function ImageCurtain({ children, className = "", delay = 0 }: { children
     >
       <motion.div
         className="absolute inset-0"
-        variants={{ hidden: { scale: 1.18 }, show: { scale: 1 } }}
-        transition={{ duration: 1.6, ease, delay }}
+        variants={{ hidden: { scale: 1.035 }, show: { scale: 1 } }}
+        transition={{ duration: 0.6, ease, delay }}
       >
         {children}
       </motion.div>
@@ -105,7 +71,7 @@ export function ImageCurtain({ children, className = "", delay = 0 }: { children
         aria-hidden="true"
         className="absolute inset-0 z-10 origin-top bg-parchment"
         variants={{ hidden: { scaleY: 1 }, show: { scaleY: 0 } }}
-        transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1], delay }}
+        transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1], delay }}
       />
     </motion.div>
   );
@@ -113,11 +79,12 @@ export function ImageCurtain({ children, className = "", delay = 0 }: { children
 
 /** Moves its children slower or faster than the page scroll. */
 export function Parallax({ children, offset = 60, className = "" }: { children: ReactNode; offset?: number; className?: string }) {
+  const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [offset, -offset]);
   return (
-    <motion.div ref={ref} style={{ y }} className={className}>
+    <motion.div ref={ref} style={{ y: reduce ? 0 : y }} className={className}>
       {children}
     </motion.div>
   );
@@ -132,7 +99,7 @@ type RevealProps = {
 };
 
 /** Fades and lifts content in once it scrolls into view. */
-export function Reveal({ children, className, delay = 0, y = 28, as = "div" }: RevealProps) {
+export function Reveal({ children, className, delay = 0, y = 10, as = "div" }: RevealProps) {
   const Tag = motion[as];
   return (
     <Tag
@@ -140,7 +107,7 @@ export function Reveal({ children, className, delay = 0, y = 28, as = "div" }: R
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.8, ease, delay }}
+      transition={{ duration: 0.45, ease, delay }}
     >
       {children}
     </Tag>
@@ -153,7 +120,7 @@ const container = {
 };
 
 const item = {
-  hidden: { opacity: 0, y: 30, scale: 0.98 },
+  hidden: { opacity: 0, y: 10, scale: 1 },
   show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.7, ease } },
 };
 

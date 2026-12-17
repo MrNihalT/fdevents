@@ -1,55 +1,20 @@
 "use client";
+
+import Image from "next/image";
 import { useState } from "react";
 import type { Reel } from "@/lib/content/managed-types";
-export function InstagramReel({ reel }: { reel: Reel }) {
-  const [loaded, setLoaded] = useState(false);
-  return (
-    <article className="overflow-hidden rounded-2xl border border-rule bg-card">
-      <div className="aspect-[9/14] bg-wine-deep">
-        {loaded ? (
-          <iframe
-            src={`https://www.instagram.com/reel/${reel.shortcode}/embed/`}
-            title={reel.title}
-            loading="lazy"
-            allow="encrypted-media; fullscreen; picture-in-picture"
-            referrerPolicy="strict-origin-when-cross-origin"
-            className="h-full w-full border-0"
-          />
-        ) : (
-          <button
-            type="button"
-            onClick={() => setLoaded(true)}
-            className="flex h-full w-full cursor-pointer flex-col items-center justify-center gap-6 px-10 text-center text-cream"
-          >
-            <span
-              className="grid h-20 w-20 place-items-center rounded-full border border-cream/40 text-2xl"
-              aria-hidden="true"
-            >
-              ▶
-            </span>
-            <span className="display text-3xl">{reel.title}</span>
-            <span className="text-sm text-cream/70">Load Instagram reel</span>
-          </button>
-        )}
-      </div>
-      <div className="p-6">
-        <h3 className="display text-2xl">{reel.title}</h3>
-        {reel.description && (
-          <p className="mt-3 text-sm text-muted">{reel.description}</p>
-        )}
-        <a
-          href={`https://www.instagram.com/reel/${reel.shortcode}/`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-5 inline-block text-sm text-wine underline underline-offset-4"
-        >
-          Watch on Instagram
-        </a>
-        <p className="mt-3 text-xs text-muted">
-          Loading the reel connects to Instagram. If embedding is unavailable,
-          use the link above.
-        </p>
-      </div>
-    </article>
-  );
+
+/** Portrait media only. Instagram's social interface is never embedded or cropped. */
+export function InstagramReel({ reel, number, active }: { reel: Reel; number: number; active: boolean }) {
+  const [playing, setPlaying] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const label = `Watch reel ${number} on Instagram (opens a new tab)`;
+  const preview = <>
+    {reel.poster ? <Image src={reel.poster} alt="" fill sizes="(min-width:640px) 320px, 72vw" quality={85} className="object-cover" /> : <div className="absolute inset-0 grid place-items-center bg-wine-deep text-cream/70"><span className="display text-5xl italic" aria-hidden="true">FD</span></div>}
+    <span aria-hidden="true" className="absolute inset-0 bg-black/10" />
+    <span aria-hidden="true" className="absolute left-1/2 top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/60 bg-black/25 text-2xl text-white"><span className="ml-1">▶</span></span>
+  </>;
+  return <article className="relative h-full w-full overflow-hidden rounded-[1.75rem] border border-rule bg-wine-deep shadow-lg">
+    {reel.videoUrl && !failed ? playing && active ? <video src={reel.videoUrl} poster={reel.poster} controls autoPlay playsInline preload="none" aria-label={`Event reel ${number}`} className="h-full w-full object-contain" onError={() => setFailed(true)} /> : <button type="button" className="relative block h-full w-full cursor-pointer" onClick={() => setPlaying(true)} tabIndex={active ? 0 : -1} aria-label={`Play event reel ${number}`}>{preview}</button> : <a href={`https://www.instagram.com/reel/${reel.shortcode}/`} target="_blank" rel="noopener noreferrer" className="relative block h-full w-full" tabIndex={active ? 0 : -1} aria-label={label}>{preview}</a>}
+  </article>;
 }

@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Courier_Prime, Lora } from "next/font/google";
+import { Bodoni_Moda } from "next/font/google";
+import { SeasonalOffer } from "@/components/seasonal-offer";
+import { getManagedContent } from "@/lib/content/managed";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { JsonLd, siteJsonLd } from "@/components/json-ld";
@@ -16,13 +18,11 @@ const bodoni = Bodoni_Moda({
   axes: ["opsz"],
   display: "swap",
 });
-const lora = Lora({ variable: "--font-lora", subsets: ["latin"], style: ["normal", "italic"], display: "swap" });
-const courier = Courier_Prime({ variable: "--font-courier", subsets: ["latin"], weight: ["400", "700"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `Event Management & Wedding Planners in Wayanad, Kerala | ${site.name}`,
+    default: `Event Management & Catering in Wayanad | ${site.name}`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -85,8 +85,6 @@ export const metadata: Metadata = {
   other: {
     "geo.region": "IN-KL",
     "geo.placename": "Wayanad, Kerala",
-    "geo.position": `${site.geo.latitude};${site.geo.longitude}`,
-    ICBM: `${site.geo.latitude}, ${site.geo.longitude}`,
   },
 };
 
@@ -94,9 +92,10 @@ export const viewport: Viewport = {
   themeColor: "#6e2432",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const { activePromotion } = await getManagedContent();
   return (
-    <html lang="en-IN" className={`${bodoni.variable} ${lora.variable} ${courier.variable} antialiased`}>
+    <html lang="en-IN" className={`${bodoni.variable} antialiased`}>
       <body className="flex min-h-screen flex-col">
         <a
           href="#main"
@@ -113,6 +112,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </main>
           <Footer />
           <WhatsAppFloat />
+          <SeasonalOffer key={activePromotion?.id || "none"} promotion={activePromotion} />
         </MotionProvider>
       </body>
     </html>

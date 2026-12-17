@@ -1,10 +1,8 @@
 import { site } from "@/config/site";
-import { FacebookIcon, InstagramIcon, YouTubeIcon } from "./icons";
+import { InstagramIcon } from "./icons";
 
 const links = [
   { name: "Instagram", href: site.social.instagram, Icon: InstagramIcon },
-  { name: "Facebook", href: site.social.facebook, Icon: FacebookIcon },
-  { name: "YouTube", href: site.social.youtube, Icon: YouTubeIcon },
 ];
 
 /** Round outlined social buttons. `tone` picks colours for light or dark backgrounds. */

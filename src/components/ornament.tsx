@@ -7,7 +7,6 @@ export function Ornament({ className = "" }: { className?: string }) {
   return (
     <div aria-hidden="true" className={`mx-auto flex w-44 items-center gap-3 text-mustard ${className}`}>
       <span className="h-px flex-1 bg-current" />
-      <span className="text-sm leading-none">✺</span>
       <span className="h-px flex-1 bg-current" />
     </div>
   );
@@ -36,7 +35,7 @@ export function SectionHeading({
   return (
     <header className={`mb-16 max-w-3xl ${centered ? "mx-auto text-center" : ""} ${light ? "on-dark" : ""}`}>
       <p className="tag">{tag}</p>
-      <Heading className={`display mt-5 text-[2.6rem] sm:text-6xl md:text-7xl ${light ? "text-cream" : "text-ink"}`}>
+      <Heading className={`display mt-5 text-4xl sm:text-5xl ${light ? "text-cream" : "text-ink"}`}>
         <MaskReveal>{title}</MaskReveal>
       </Heading>
       {children && (

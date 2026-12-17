@@ -3,10 +3,9 @@
 Classic, professional, SEO-optimised website for **FD Events**, an event management team in Wayanad, Kerala.
 Built with Next.js 16 (App Router, Cache Components), Tailwind CSS v4, Motion (Framer Motion) and Lenis smooth scroll.
 
-**Design:** the original Kerala heritage theme — warm cream paper, wine, mustard gold, serif display
-headings, ticket-style labels, an arched hero photograph, framed photos and the original transitions.
-The four signature hero slides remain available; the newest enabled seasonal spotlight takes the first position.
-Motion respects the visitor's reduced-motion setting and the slideshow has a pause control.
+**Design:** a restrained cream-and-wine theme with serif headings, readable system-font body text,
+clear call/WhatsApp links and fewer decorative effects. Pages use responsive WebP/AVIF images.
+Seasonal offers appear in a compact dismissible popup; Instagram reel URLs become clean link cards.
 
 ## Quick start
 
@@ -23,7 +22,7 @@ npm run dev                  # http://localhost:3000
 | Business name, phone, WhatsApp, address, socials, map location | `src/config/site.ts` |
 | Services (text, photos, features, SEO keywords), FAQs | `src/data/services.ts` |
 | Colours & fonts (heritage theme) | `src/app/globals.css`, `src/app/layout.tsx` |
-| Album photos, event films (YouTube) & client reviews | **`/admin`** in the browser (or `content/*.json`) |
+| Album photos, Instagram reel cards & client reviews | **`/admin`** in the browser (or `content/*.json`) |
 | Site photos (hero, services, about…) | `public/images/` — referenced as `photo("photo-…")` via `src/lib/images.ts` |
 
 The WhatsApp number is `918590962100`. Every "Book / Enquire" button opens WhatsApp with a pre-filled message, and the
@@ -38,15 +37,14 @@ run `node scripts/download-images.mjs` to fetch a local copy.
 Log in with `ADMIN_PASSWORD` to:
 
 - upload work photos to the **Albums** (JPG/PNG/WEBP, up to 4 MB) with a title and category
-- add **Event Films** by pasting any YouTube link (watch, youtu.be, shorts) — the first one is featured on the home page
+- add **Event Reels** by pasting an Instagram reel link, with no extra fields
 - add **client reviews** (name, event, star rating, text) — shown on the home page carousel and `/reviews`
 - delete any of the above
 
 Changes show on the site immediately.
 
-> **Sample content:** the albums use Unsplash stock photos, the films are public YouTube videos from other
-> channels, and the reviews are written examples. All are placeholders. Replace them with FD Events' own work
-> and real client reviews before going live.
+> **Sample content:** the albums use Unsplash stock photos, sample reviews are excluded from public pages. Reference photos are labelled. Add genuine event
+> photographs and customer reviews before presenting them as client work.
 
 ## Storage: local now, Supabase later
 
@@ -135,9 +133,10 @@ The existing `/admin` password login now manages:
   or delete spotlights from the dashboard. Allow up to a minute for scheduled start/end changes on cached pages.
 - **Services:** add a unique URL name, photo, summary, description and included features. The service appears in
   `/services`, its own `/services/[slug]` page, the sitemap, footer and contact/service enquiry forms.
-- **Instagram work reels:** paste a public reel/post URL, title and optional description. Only validated Instagram
-  URLs are accepted; iframe HTML and arbitrary embed sources are rejected. Reels appear on `/films` and the
-  newest three on the homepage. Embeds load only after a visitor clicks, with a direct Instagram fallback.
+- **Instagram work reels:** paste only a public Instagram reel URL. No title, description or cover upload.
+  Portrait cards have a larger selected card, smaller neighbours and previous/next controls. Existing covers
+  remain usable. Playback within the card requires the optional account connection below; otherwise clicking
+  opens the matching reel on Instagram. No Instagram iframe, likes or comments are displayed.
 - **Review invitations:** enter a customer name and event, then generate a random one-time code. Copy it immediately
   and send it with `/write-review`. Only a SHA-256 hash is stored. Codes expire in 30 days and can be revoked.
   Customers cannot change the invitation's name/event. Submitted reviews wait for admin approval before publication.
@@ -161,8 +160,9 @@ photos/reviews and the new managed entries need separate migration if created du
 script handles only the original content collections. Customer codes are never stored as plaintext.
 
 Uploads are validated and compressed with Sharp to WebP at a maximum of 1920px before storage. This reduces storage
-and bandwidth; no paid Supabase image-transformation feature is required. Instagram/YouTube videos are embedded,
-not uploaded to the database. Supplied HEIC originals stay local and are ignored by Git. The earlier higher-quality stock photos are used on
+and bandwidth; no paid Supabase image-transformation feature is required. Instagram URLs are displayed as clean cards that open Instagram. No Instagram scripts, comments, likes or
+third-party iframe load on the website. YouTube has been removed from the website UI and sitemap; old database
+records are retained as legacy data and are not published. Supplied HEIC originals stay local and are ignored by Git. The earlier higher-quality stock photos are used on
 the public site; the supplied stage/catering copies are retained in the workspace but are not published in the gallery.
 
 Run `node --test tests/managed-content.test.mjs` to check code redemption races, revocation/expiry, review visibility,
@@ -178,7 +178,7 @@ Open `/admin`, sign in, and find **Backend connection**.
 
 - **Not configured · local storage:** one or both server environment variables are missing.
 - **Configured · test needed:** credentials exist, but this is not proof of a live connection.
-- Press **Test Supabase connection** to query all five tables and verify the public `gallery` bucket.
+- Press **Test Supabase connection** to query all four active tables and verify the public `gallery` bucket.
 - **Connected to Supabase:** every read check passed; the panel shows the time of the test.
 - **Connection failed:** inspect the failed checks, project activity, server key and both SQL migrations.
 
@@ -186,3 +186,53 @@ After a successful read test, upload a photo and complete a test invitation → 
 workflow to confirm write permissions and the review RPC. This diagnostic never exposes keys and is available
 only to a signed-in admin. Configure environment variables separately in local `.env.local` and the deployment
 host, then restart/redeploy. A locally connected project does not prove that the live deployment is connected.
+
+## December 2026 SEO, content and media review
+
+The reviewed competitors (https://vibgyors.com/ and https://eventsmanagementkerala.com/) have dedicated service
+pages, portfolios, internal links, FAQs and visible reviews. Melodia also displays awards/press references.
+Those are observable content/trust features; they do not prove why Google orders results for a particular query.
+Rankings vary by searcher and location. No first-place ranking is promised.
+
+- `/sitemap.xml` includes public service, location, gallery, reel and planning-guide pages. Private review forms
+  and admin are excluded. No YouTube video entries remain. Last-modified values only reflect known content dates.
+- `/robots.txt` points to that sitemap and disallows admin/API crawling; admin and review submission pages use noindex.
+- Use `NEXT_PUBLIC_SITE_URL` for the temporary/custom canonical host. Submit the sitemap and verify ownership in
+  Google Search Console after deployment. Confirm robots/canonicals on the live domain.
+- `/planning-guide` provides a useful venue/catering/quotation checklist. The homepage uses plain booking information
+  rather than repeated superlatives. Sample testimonials are filtered from public output and new seed imports.
+- The confirmed email is `fdevents100@gmail.com`. A precise street address, postal code and business pin have not
+  been confirmed; guessed street/coordinate details are excluded from SEO. Confirm those before local-business launch.
+- Original JPGs are retained. Run `node scripts/optimize-images.mjs` after adding photos to regenerate WebP
+  derivatives and `src/data/image-assets.json`. The first measured batch of 57 originals was 41,985,439 bytes;
+  derivatives totalled 17,056,670 bytes (59% smaller). This is visually tuned lossy compression, not mathematically
+  lossless conversion. Next Image additionally serves responsive AVIF/WebP sizes.
+- Offer popup: uses the newest enabled promotion within its dates, waits 1.5 seconds, occupies part of the page,
+  never locks scrolling, has Close/Not now controls, supports Escape, and stays dismissed for the browser session.
+- Reel cards: paste only the Instagram URL in admin. Cards open Instagram unless automatic previews are connected.
+  The Instagram player’s own interface cannot be restyled across origins, so no cropped iframe is used.
+
+Remaining launch work: real photographs/reviews, verified business details, a completed Google Business Profile
+where eligible, Search Console verification/sitemap submission, and measurement of search traffic and Core Web Vitals.
+
+
+## URL-only Instagram reels and automatic previews
+
+Run `supabase/instagram-reels-url-only.sql` in Supabase SQL Editor after the base migrations. It adds canonical
+URLs to existing reel payloads without removing their covers or changing reviews/services. The existing JSON
+schema already accepts URL-only records; no title or description column needs to be dropped.
+
+A public Instagram URL alone does not provide a reliable standalone thumbnail or video file. For actual video
+previews in the portrait cards, connect the business's Instagram professional account through Meta's Instagram
+API with Instagram Login, with `instagram_business_basic` access. Set server-only `INSTAGRAM_USER_ID` and
+`INSTAGRAM_ACCESS_TOKEN` in `.env.local` and your deployment settings, then restart/redeploy. Never use
+`NEXT_PUBLIC_` for the token. The account ID is the numeric Instagram account ID, not its username.
+See https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/get-started
+and https://developers.facebook.com/documentation/instagram-platform/reference/instagram-media .
+
+The server matches saved URLs to up to 100 recent posts belonging to that account, caches results for 15 minutes,
+and uses Meta's returned media/thumbnail URLs. Cards do not download video until selected. Tokens and signed
+media URLs can expire; maintain the account token in Meta, and a failed video falls back to its Instagram link.
+Older posts, private/unavailable media, expired tokens or missing credentials may show a preserved legacy cover
+or neutral FD placeholder. The admin's configured message confirms settings exist, not a successful live API test.
+No Meta account credentials have been configured or live-tested as part of this change.
