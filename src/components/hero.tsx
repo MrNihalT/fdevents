@@ -216,8 +216,8 @@ export function Hero({ promotion }: { promotion?: Promotion | null }) {
             <a href={whatsappLink(seasonal ? `Hello FD Events! I’d like to enquire about ${promotion.heading}.` : undefined)} target="_blank" rel="noopener noreferrer" className="btn btn-cream">
               <WhatsAppIcon className="h-4 w-4" /> {seasonal ? "Enquire about this event" : "Plan your event"}
             </a>
-            <Link href="/albums" className="btn btn-outline-light">
-              See our albums
+            <Link href="/services" className="btn btn-outline-light">
+              See our services
             </Link>
           </motion.div>
 
