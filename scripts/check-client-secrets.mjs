@@ -14,7 +14,15 @@ async function walk(dir) {
   // inspect assets actually sent to browsers and prerendered response payloads.
   if(dir.startsWith('.next/server')&&!/\.(?:html|rsc|txt)$/.test(file))continue;
   const data=await readFile(file,'utf8');scanned++;
-  for(const {name,value} of secrets) if(data.includes(value)) throw Error(`${name} was found in a browser response asset. Value withheld.`);
+  for(const {name,value} of secrets) {
+    const variants=[value,encodeURIComponent(value),Buffer.from(value).toString('base64')];
+    if(variants.some(value=>data.includes(value)))throw Error(`${name} was found in a browser response asset. Value withheld.`);
+  }
+  if(/sb_secret_[A-Za-z0-9_-]{20,}/.test(data))throw Error('A Supabase secret-key pattern was found. Value withheld.');
+  for(const match of data.matchAll(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g)) {
+    let claims;try{claims=JSON.parse(Buffer.from(match[0].split('.')[1],'base64url').toString());}catch{continue;}
+    if(claims.role==='service_role')throw Error('A service-role JWT was found in browser output. Value withheld.');
+  }
   if(file.endsWith('.map')&&file.startsWith('.next/static'))throw Error('Browser source map found.');
  }
 }

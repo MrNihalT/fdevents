@@ -213,6 +213,12 @@ export async function submitInvitedReview(
   rating: number,
   quote: string,
 ) {
+  // Validate at the data boundary as well as in the public Server Action.
+  if (!/^[A-Fa-f0-9]{24}$/.test(code.replace(/[-\s]/g, "")) ||
+      !Number.isInteger(rating) || rating < 1 || rating > 5 ||
+      quote.trim().length < 10 || quote.length > 2000) {
+    throw new Error("Invalid review submission.");
+  }
   const codeHash = hashCode(code);
   if (usingSupabase) {
     const { error } = await sb().rpc("submit_invited_review", {

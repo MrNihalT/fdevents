@@ -388,3 +388,16 @@ body {
   cursor: pointer;
 }
 .admin-shell nav[aria-label="Dashboard sections"] .btn { border-radius: 999px; font-size: .9rem; font-weight: 500; }
+
+/* Stronger footer hierarchy without changing the ivory palette. */
+.site-footer {
+  --color-ink: #403329;
+  --color-muted: #5b4b3d;
+  --color-wine: #55402d;
+}
+.site-footer h3 { color: #403024; font-weight: 600; }
+.site-footer .footer-links { font-weight: 500; }
+.site-footer .footer-links a { color: #54402e; text-decoration-color: #a28c70; text-underline-offset: 5px; }
+.site-footer .footer-links a:hover, .site-footer .footer-links a:focus-visible { color: #30251d; text-decoration-line: underline; }
+.site-footer address a { color: #54402e; font-weight: 500; }
+.site-footer address svg { color: #856d50; }
