@@ -13,9 +13,9 @@ const image = photo("pexels-38080272");
 const imageAlt = "Bride and groom at a night wedding reception in Kerala";
 
 export const metadata = pageMetadata({
-  title: "Event Management in Kerala — Weddings & Parties",
+  title: "Event Management & Catering Team in Kerala",
   description:
-    "FD Events plans weddings, receptions and events across North Kerala — Wayanad, Kalpetta, Sulthan Bathery, Kozhikode, Malappuram and Kannur. Free quotes.",
+    "Wayanad-based event management and catering team for weddings, receptions and parties in Wayanad, Kozhikode and North Kerala. Enquire with FD Events.",
   path: "/event-management",
   image,
   imageAlt,
@@ -66,8 +66,8 @@ export default function AreasPage() {
       <section className="mx-auto max-w-[90rem] px-6 py-28 sm:px-8 lg:py-36">
         <Reveal>
           <SectionHeading tag="Choose your town" title={<>Where we <em>celebrate</em></>}>
-            {site.name} has planned celebrations across North Kerala for years. Pick a place to see how
-            we plan events there.
+            Explore event management and catering enquiries by location. Pick a place to discuss
+            your venue, travel and service requirements with {site.name}.
           </SectionHeading>
         </Reveal>
         <Stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

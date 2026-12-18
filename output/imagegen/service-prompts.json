@@ -1,0 +1,36 @@
+{
+  "mode": "Built-in image_gen",
+  "usage": "AI-generated service illustrations, not photographs of actual FD Events staff, venues or completed work.",
+  "images": [
+    {
+      "key": "malabar-desserts",
+      "service": "food-dessert-counter",
+      "prompt": "Use case: photorealistic-natural. Asset type: premium event website service photograph, landscape 3:2. Primary request: exceptionally tasteful Kerala Malabar wedding dessert counter, authentic local food rather than a Western cake party. Close three-quarter editorial food photograph of neatly arranged small brass and ceramic bowls of palada payasam, ada pradhaman, slices of Kozhikode halwa, unnakkaya and chatti pathiri on an ivory linen counter, subtle banana-leaf accents. Food is the hero, appetising distinct natural textures, refined portions, quiet warm background of a Kerala event venue, soft daylight with warm highlights, shallow depth of field, real camera photograph, premium hospitality magazine quality, natural not oversaturated. Keep the main dishes within the central 80 percent for cropping into landscape cards. No people, no letters, no watermark, no brands, no collage, no synthetic plastic textures.",
+      "path": "public/images/optimized/malabar-desserts.webp"
+    },
+    {
+      "key": "malabar-arabian-counter",
+      "service": "islamic-counter",
+      "prompt": "Use case: photorealistic-natural. Asset type: premium Kerala event website service photograph, landscape 3:2. Primary request: sumptuous Malabar Muslim wedding Arabian food counter. A beautifully styled large traditional silver platter of fragrant long-grain mandi rice with golden char-grilled chicken, small bowls of tomato chutney and yogurt, dates and a clear glass of sulaimani tea nearby. Ivory linen, understated brass serving pieces, softly blurred warm lantern-lit premium wedding counter in the background. Authentic Kerala Malabar hospitality, elegant not theatrical. Three-quarter close food photography, delicious crisp real food textures, warm neutral colours, refined natural highlights, DSLR editorial photograph, no people. Keep all hero food centrally framed and comfortably inside the image edges for a 16:10 card crop. No visible writing, no cola bottles, no brands, no watermark, no collage.",
+      "path": "public/images/optimized/malabar-arabian-counter.webp"
+    },
+    {
+      "key": "kerala-corporate-event",
+      "service": "corporate-events",
+      "prompt": "Use case: photorealistic-natural. Asset type: premium Kerala event company website service photograph, landscape 3:2. Primary request: elegant corporate conference setup at a high-end Kerala resort. Beautiful intimate business event room with teak architectural details and large windows overlooking tropical palms, neatly aligned ivory upholstered chairs facing a modest presentation stage, tasteful floral arrangements, warm concealed lighting, impeccable spacing, restrained modern AV equipment and one blank projection screen. Photograph from the back corner at seated eye level, with chairs and stage filling the scene, visually engaging architectural editorial photography, soft late-afternoon daylight, ivory, teak and muted greenery, natural material texture, no gaudy decoration. No people, no logos, no text or writing, no watermark, no collage. Composition must work as a landscape 16:10 service card.",
+      "path": "public/images/optimized/kerala-corporate-event.webp"
+    },
+    {
+      "key": "kerala-event-security",
+      "service": "security",
+      "prompt": "Use case: photorealistic-natural. Asset type: premium Kerala event website service photograph, landscape 3:2. Primary request: professional event security personnel at a refined Kerala wedding venue entrance, clearly people not surveillance cameras. Two well-groomed adult South Indian male security professionals in tailored black suits, white shirts, discreet earpieces, calm welcoming alert posture at a softly illuminated ivory floral entry arch. One man closer at centre-left, the other slightly further back, full heads and upper bodies entirely inside the central composition with generous headroom for a 16:10 card crop. Warm evening ambience, tropical greenery and a premium reception softly blurred behind them, polished commercial editorial photography, realistic skin and fabric texture, dignified and approachable rather than intimidating. No weapons, no masks, no sunglasses, no police insignia, no labels, no writing, no logos or watermark, no collage.",
+      "path": "public/images/optimized/kerala-event-security.webp"
+    },
+    {
+      "key": "kerala-private-party",
+      "service": "birthday-parties",
+      "prompt": "Use case: photorealistic-natural. Asset type: premium Kerala event website service photograph, landscape 3:2. Primary request: beautifully styled intimate birthday party at an elegant Kerala garden venue, not a generic family stock photograph. A refined ivory and muted peach balloon installation frames a simple round cake table, tasteful white flowers and tropical greenery, small elegant two-tier cake and neatly arranged treats. Warm festoon lights, softly blurred coconut palms and tiled veranda behind, evening golden hour, relaxed premium local celebration, charming and joyful but visually restrained. Editorial event decor photography with realistic materials and soft natural highlights, uncluttered, no people. Main installation and cake comfortably framed centrally for a 16:10 service card crop. No numerals, no birthday lettering, no text, no brands, no watermark, no collage.",
+      "path": "public/images/optimized/kerala-private-party.webp"
+    }
+  ]
+}

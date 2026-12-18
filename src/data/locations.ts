@@ -31,14 +31,14 @@ export const locations: Location[] = [
     slug: "wayanad",
     name: "Wayanad",
     district: "Wayanad district",
-    title: "Event Management Team in Wayanad",
+    title: "Event Management & Catering Team in Wayanad",
     description:
-      "Wayanad's own event management team — weddings, engagements & receptions, catering, stage décor, mehandi and resort events, planned end-to-end from Kalpetta. Free quotes.",
+      "Event management and catering in Wayanad: weddings, receptions, Kerala sadya, biryani and stage décor. Enquire with FD Events, based in Kalpetta.",
     image: img("pexels-16987433"),
-    imageAlt: "Groom kissing his bride's forehead at a wedding planned in Wayanad",
+    imageAlt: "Reference photograph of a bride and groom during a wedding",
     intro: [
-      "We were born in Wayanad, and every celebration we plan carries a little of its mist, its tea gardens and its unhurried hospitality. For years, our team has planned home weddings in Meenangadi, engagements in Kalpetta town halls, receptions in Sulthan Bathery auditoriums and destination weddings in the resorts of Vythiri and Lakkidi.",
-      "Because we live here, we know which roads close in the monsoon, which halls have reliable power back-up, how long guests need to climb the Thamarassery churam, and which cooks make the best Malabar biryani for 1,500 guests. That local knowledge is what makes a Wayanad wedding feel effortless.",
+      "FD Events is based in Kalpetta, Wayanad. Enquire about wedding planning, catering and event coordination in Kalpetta, Sulthan Bathery, Mananthavady, Vythiri and nearby areas. Whether you are considering a home function, an auditorium reception or a resort celebration, start with your date, venue and guest count.",
+      "A Wayanad event needs a practical plan for rain, kitchen space, guest arrivals and power. Discuss Kerala sadya, Malabar biryani or buffet catering alongside stage decoration, sound, seating and transport. Confirm each arrangement and its price before booking.",
     ],
     highlights: [
       "Weddings planned around your family's own traditions",
@@ -48,7 +48,7 @@ export const locations: Location[] = [
       "Monsoon-ready marquees, generators and covered walkways",
       "Islamic, Arabian and buffet counters, cooked by our own team",
     ],
-    travel: "Our office is in Kalpetta, so every corner of Wayanad is within about an hour.",
+    travel: "Based in Kalpetta; confirm travel and setup times for your Wayanad venue.",
     faqs: [
       {
         q: "What should I look for in the best event management team in Wayanad?",
@@ -76,6 +76,7 @@ export const locations: Location[] = [
       "destination wedding Wayanad",
       "wedding decorators Wayanad",
       "catering in Wayanad",
+      "wedding catering team Wayanad",
     ],
     nearby: ["kalpetta", "sulthan-bathery", "mananthavady", "vythiri"],
   },
@@ -87,7 +88,7 @@ export const locations: Location[] = [
     description:
       "Event planners based in Kalpetta, Wayanad: weddings, receptions, birthday parties and corporate events with in-house catering, décor and sound. Free WhatsApp quotes.",
     image: img("pexels-36740097"),
-    imageAlt: "Smiling bride lifting her red dupatta at a wedding in Kalpetta, Wayanad",
+    imageAlt: "Reference photograph of a smiling bride lifting a red dupatta",
     intro: [
       "Kalpetta is home. Our office and stores are here, which means site visits on the same day you call, décor samples you can see in person, and a team that can reach your venue in minutes if anything changes on the day.",
       "Most Kalpetta weddings happen in town auditoriums and convention centres or at home with a pandal in the courtyard. We handle both: hall booking and layout, pandal and stage, lighting, sound, and catering that runs smoothly whether you are seating 200 guests or 2,000.",
@@ -122,7 +123,7 @@ export const locations: Location[] = [
     description:
       "Weddings, receptions and catering in Sulthan Bathery, Wayanad — stage décor, food counters, sound and guest transport by FD Events. Free quotes on WhatsApp.",
     image: img("pexels-38080274"),
-    imageAlt: "Bride and groom at a night reception in Sulthan Bathery",
+    imageAlt: "Reference photograph of a bride and groom at a night reception",
     intro: [
       "Sulthan Bathery celebrates big. Receptions here often run late into the night with large guest lists from across Wayanad and the Nilgiris border, so we plan for crowd flow, parking and food service that never makes guests wait.",
       "We regularly set up reception stages, Arabian and buffet food counters and live song teams in Bathery's auditoriums and open grounds — and arrange guest buses from Gudalur, Mysuru-side villages and Kozhikode.",
@@ -156,7 +157,7 @@ export const locations: Location[] = [
     description:
       "Weddings, mehandi nights, receptions and family functions in Mananthavady — décor, catering, sound and transport by FD Events, Wayanad. Free quotes.",
     image: img("pexels-29169318"),
-    imageAlt: "Bride's hands with mehandi and gold bangles at a mehandi night in Mananthavady",
+    imageAlt: "Reference photograph of henna-decorated hands with gold bangles",
     intro: [
       "Mananthavady's weddings are as varied as its families — mehandi nights, morning ceremonies, evening receptions and home functions, sometimes all in the same week. We plan each one around the family's own traditions, menus and stage style.",
       "Many Mananthavady families celebrate at home, so we often set up pandals, lighting and kitchens in courtyards and estates, working around narrow roads and hill-side plots that need careful planning for guest parking and catering trucks.",
@@ -220,14 +221,14 @@ export const locations: Location[] = [
     slug: "kozhikode",
     name: "Kozhikode",
     district: "Kozhikode district",
-    title: "Wedding & Event Management in Kozhikode (Calicut)",
+    title: "Event Management & Catering in Kozhikode (Calicut)",
     description:
-      "Event management in Kozhikode — weddings, receptions, Arabian counters, stage décor and catering by FD Events. Free quotes on WhatsApp.",
+      "Event management and catering in Kozhikode (Calicut): wedding planning, Malabar biryani, Arabian counters, décor and guest transport. Enquire with FD Events.",
     image: img("pexels-10302294"),
-    imageAlt: "Bride in red with traditional gold jewellery at a wedding in Kozhikode",
+    imageAlt: "Reference photograph of a bride wearing red and traditional gold jewellery",
     intro: [
-      "Kozhikode weddings are about food and hospitality first — and that is exactly where our team is strongest. We bring our Arabian counters, Malabar biryani cooks and buffet service to auditoriums, convention centres and beachside venues across Calicut.",
-      "For families splitting celebrations between Kozhikode and Wayanad — a wedding in the city and a reception in the hills, or the other way round — one team handling both ends means one plan, one menu and no gaps in between.",
+      "Planning a wedding or reception in Kozhikode, also known as Calicut? Enquire with FD Events about event coordination, Malabar biryani, Arabian food counters, buffet service and stage decoration. Share your venue and date to confirm availability and travel from our Wayanad base.",
+      "If your family is considering a wedding in Kozhikode and a reception in Wayanad, discuss both dates together. Allow for guest transport, equipment movement and travel through the Thamarassery churam, and agree on the menu, setup and handover times for each venue.",
     ],
     highlights: [
       "Wedding and reception planning across Calicut",
@@ -247,7 +248,7 @@ export const locations: Location[] = [
         a: "Yes. We plan both events together — décor, catering, guest transport between them and timings around the churam.",
       },
     ],
-    keywords: ["event management Kozhikode", "wedding planners Calicut", "wedding decorators Kozhikode", "Arabian counter Kozhikode"],
+    keywords: ["event management Kozhikode", "wedding planners Calicut", "wedding decorators Kozhikode", "Arabian counter Kozhikode", "catering team Kozhikode", "event catering Calicut", "best event management team Kozhikode"],
     nearby: ["wayanad", "malappuram", "vythiri"],
   },
   {
@@ -258,7 +259,7 @@ export const locations: Location[] = [
     description:
       "Weddings, receptions and family functions in Malappuram — stage décor, catering, music and logistics by FD Events. Free quotes.",
     image: img("pexels-38080278"),
-    imageAlt: "Bride in red and gold bridal wear under evening lights at a Malappuram wedding",
+    imageAlt: "Reference photograph of a bride in red and gold under evening lights",
     intro: [
       "Malappuram celebrates big — lively mehandi nights with music, wedding ceremonies, and receptions that welcome thousands of guests.",
       "We plan the full sequence: stage décor, seating layouts designed with the family, sadya, buffet and Arabian counters, snack and juice counters for the night before, and crowd and parking management for the reception.",

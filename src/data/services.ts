@@ -7,6 +7,9 @@ export type Service = {
   name: string;
   icon: IconName;
   image: string;
+  imageAlt?: string;
+  imagePosition?: string;
+  imageIsIllustration?: boolean;
   excerpt: string;
   description: string[];
   features: string[];
@@ -62,7 +65,7 @@ export const services: Service[] = [
   {
     slug: "catering",
     name: "Catering",
-    title: "Catering Team in Wayanad — Kerala Sadya & Wedding Menus",
+    title: "Wedding & Event Catering in Wayanad and Kozhikode",
     icon: "pot",
     image: img("photo-1701579231305-d84d8af9a3fd"),
     excerpt:
@@ -79,8 +82,16 @@ export const services: Service[] = [
       "Welcome drinks & live stations",
       "Hygienic, on-site live cooking",
     ],
-    keywords: ["catering in Wayanad", "best catering team in Wayanad", "Kerala sadya catering", "wedding catering Kalpetta"],
+    keywords: ["catering in Wayanad", "best catering team in Wayanad", "Kerala sadya catering", "wedding catering Kalpetta", "catering team in Kozhikode", "wedding catering Kerala", "event catering management Kerala"],
     faqs: [
+      {
+        q: "How do I choose the best catering team in Kerala for my event?",
+        a: "Ask for a menu and a written quotation based on your venue, guest count and serving times. Compare food preparation, service staff, equipment, dietary requirements, travel and cleanup. Look at recent work and genuine customer reviews before deciding; a ranking or a low headline price alone does not tell you what is included.",
+      },
+      {
+        q: "Can I enquire about catering in Kozhikode or elsewhere in North Kerala?",
+        a: "Yes. FD Events takes catering enquiries for Wayanad, Kozhikode (Calicut), Malappuram and Kannur. Share your exact venue and date so the team can confirm availability, travel, kitchen facilities and service arrangements before quoting.",
+      },
       {
         q: "How do I choose the best catering team in Wayanad?",
         a: "Compare menu choices, dietary requirements, service arrangements and what is included in the quotation. FD Events offers an in-house catering team with Kerala sadya, Malabar biryani, South Indian, North Indian and continental options. Tell us your guest count, venue and budget to plan your menu.",
@@ -100,7 +111,8 @@ export const services: Service[] = [
     name: "Stage & Décor",
     title: "Stage Programs, Stage Décor & Event Setup",
     icon: "stage",
-    image: img("photo-1745573673043-43a4f3b91466"),
+    image: img("pexels-33485972"),
+    imageAlt: "Floral wedding stage with ivory drapes and a cream sofa",
     excerpt:
       "Wedding stages, floral décor, entrance arches, lighting and complete stage programs for every kind of event.",
     description: [
@@ -144,7 +156,9 @@ export const services: Service[] = [
     name: "Islamic Counter",
     title: "Islamic & Arabian Food Counter for Weddings",
     icon: "crescent",
-    image: img("photo-1633945274405-b6c8069047b0"),
+    image: img("malabar-arabian-counter"),
+    imageAlt: "Illustration of a Malabar Arabian counter with chicken mandhi, dates and sulaimani",
+    imageIsIllustration: true,
     excerpt:
       "Arabian-style counters with mandhi, kabsa, alfaham, shawarma, dates and traditional sulaimani.",
     description: [
@@ -166,7 +180,9 @@ export const services: Service[] = [
     name: "Food & Desserts",
     title: "Food & Dessert Counters",
     icon: "cake",
-    image: img("photo-1488477181946-6428a0291777"),
+    image: img("malabar-desserts"),
+    imageAlt: "Illustration of a Malabar dessert counter with payasam, halwa, unnakkaya and chatti pathiri",
+    imageIsIllustration: true,
     excerpt:
       "Dessert tables, ice-cream counters, payasam stations, chocolate fountains and wedding cakes.",
     description: [
@@ -188,7 +204,8 @@ export const services: Service[] = [
     name: "Mehandi",
     title: "Mehandi Artists & Mehandi Night Arrangements",
     icon: "henna",
-    image: img("photo-1597157639073-69284dc0fdaf"),
+    image: img("pexels-27151466"),
+    imageAlt: "Intricate bridal henna designs on hands and forearms",
     excerpt:
       "Bridal mehandi, guest mehandi and complete mehandi-night setups with décor, music and snacks.",
     description: [
@@ -229,10 +246,11 @@ export const services: Service[] = [
   },
   {
     slug: "sound-lighting",
-    name: "Sound & Light",
-    title: "Sound Arrangements & Event Lighting",
+    name: "Stage Sound & Light",
+    title: "Stage Sound Systems & Event Lighting",
     icon: "speaker",
-    image: img("photo-1598488035139-bdbb2231ce04"),
+    image: img("pexels-30831640"),
+    imageAlt: "Live event stage with truss-mounted lighting and blue beams",
     excerpt:
       "Professional sound systems, wireless mics, line arrays, stage lights and generator backup.",
     description: [
@@ -298,7 +316,10 @@ export const services: Service[] = [
     name: "Security",
     title: "Event Security & Crowd Management",
     icon: "shield",
-    image: img("photo-1557597774-9d273605dfa9"),
+    image: img("kerala-event-security"),
+    imageAlt: "Illustration of suited event security personnel at a Kerala reception entrance",
+    imageIsIllustration: true,
+    imagePosition: "center",
     excerpt:
       "Trained security staff, bouncers, parking management and crowd control for safe events.",
     description: [
@@ -320,7 +341,9 @@ export const services: Service[] = [
     name: "Parties",
     title: "Birthday, House-warming & Private Parties",
     icon: "balloon",
-    image: img("photo-1530103862676-de8c9debad1d"),
+    image: img("kerala-private-party"),
+    imageAlt: "Illustration of a Kerala garden birthday setup with ivory balloons and a cake table",
+    imageIsIllustration: true,
     excerpt:
       "Theme birthdays, house-warming, anniversaries, naming ceremonies and baby showers.",
     description: [
@@ -342,7 +365,9 @@ export const services: Service[] = [
     name: "Corporate",
     title: "Corporate Events, Conferences & Launches",
     icon: "briefcase",
-    image: img("photo-1540575467063-178a50c2df87"),
+    image: img("kerala-corporate-event"),
+    imageAlt: "Illustration of an elegant Kerala resort conference setup with tropical views",
+    imageIsIllustration: true,
     excerpt:
       "Conferences, product launches, team outings and resort retreats in Wayanad.",
     description: [

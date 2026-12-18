@@ -37,9 +37,10 @@ export default async function ServicesPage() {
         <div className="mx-auto max-w-[90rem] px-6 sm:px-8">
           <Reveal>
             <SectionHeading tag="All under one roof" title={<>Our <em>services</em></>}>
-              Book a complete event package or pick only what you need — each one handled by our own team.
+              Wedding planning, catering and event arrangements in Wayanad, Kozhikode and North Kerala. Book a complete event package or enquire about a single service.
             </SectionHeading>
           </Reveal>
+          <p className="mb-8 text-center text-sm text-muted">Service images include reference photographs and AI-generated illustrations. Ask us for recent FD Events work.</p>
           <Stagger className="grid items-stretch gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {services.map((s, i) => (
               <StaggerItem key={s.slug} className="flex h-full">

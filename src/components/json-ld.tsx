@@ -118,7 +118,7 @@ export function locationJsonLd(l: { slug: string; name: string; district: string
     "@type": "Service",
     "@id": `${site.url}/event-management/${l.slug}#service`,
     name: l.title,
-    serviceType: "Event management and wedding planning",
+    serviceType: ["Event management", "Wedding planning", "Wedding and event catering"],
     description: l.description,
     image: `${site.url}${l.image}`,
     url: `${site.url}/event-management/${l.slug}`,

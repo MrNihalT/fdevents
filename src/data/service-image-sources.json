@@ -1,0 +1,58 @@
+[
+  {
+    "service": "security",
+    "file": "kerala-event-security",
+    "source": "AI-generated with built-in image_gen",
+    "promptFile": "output/imagegen/service-prompts.json",
+    "usage": "Illustrative service image; not actual FD Events staff, venue or client work."
+  },
+  {
+    "service": "stage-events",
+    "file": "pexels-33485972",
+    "source": "https://www.pexels.com/photo/elegant-wedding-stage-with-floral-decor-33485972/",
+    "license": "https://www.pexels.com/license/",
+    "usage": "Service reference photograph; not represented as FD Events client work."
+  },
+  {
+    "service": "sound-lighting",
+    "file": "pexels-30831640",
+    "source": "https://www.pexels.com/photo/dramatic-concert-stage-with-colorful-light-show-30831640/",
+    "license": "https://www.pexels.com/license/",
+    "usage": "Service reference photograph; not represented as FD Events client work."
+  },
+  {
+    "service": "corporate-events",
+    "file": "kerala-corporate-event",
+    "source": "AI-generated with built-in image_gen",
+    "promptFile": "output/imagegen/service-prompts.json",
+    "usage": "Illustrative service image; not actual FD Events staff, venue or client work."
+  },
+  {
+    "service": "birthday-parties",
+    "file": "kerala-private-party",
+    "source": "AI-generated with built-in image_gen",
+    "promptFile": "output/imagegen/service-prompts.json",
+    "usage": "Illustrative service image; not actual FD Events staff, venue or client work."
+  },
+  {
+    "service": "food-dessert-counter",
+    "file": "malabar-desserts",
+    "source": "AI-generated with built-in image_gen",
+    "promptFile": "output/imagegen/service-prompts.json",
+    "usage": "Illustrative service image; not actual FD Events staff, venue or client work."
+  },
+  {
+    "service": "mehandi",
+    "file": "pexels-27151466",
+    "source": "https://www.pexels.com/photo/hands-mehndi-henna-design-27151466/",
+    "license": "https://www.pexels.com/license/",
+    "usage": "Service reference photograph; not represented as FD Events client work."
+  },
+  {
+    "service": "islamic-counter",
+    "file": "malabar-arabian-counter",
+    "source": "AI-generated with built-in image_gen",
+    "promptFile": "output/imagegen/service-prompts.json",
+    "usage": "Illustrative service image; not actual FD Events staff, venue or client work."
+  }
+]
