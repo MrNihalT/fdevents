@@ -6,6 +6,7 @@ import { JsonLd, faqJsonLd } from "@/components/json-ld";
 import { ReelShowcase } from "@/components/reel-showcase";
 import { youtubeReelsForDisplay } from "@/lib/content/video-links";
 import { ServiceCard } from "@/components/service-card";
+import { HomeServiceCarousel } from "@/components/home-service-carousel";
 import { ReviewCard } from "@/components/reviews";
 import { WorkGrid } from "@/components/work-grid";
 import { getAllServices, getManagedContent } from "@/lib/content/managed";
@@ -40,10 +41,9 @@ export default async function Home() {
             <span aria-hidden="true" className="grid h-8 w-8 place-items-center rounded-full border border-cream/40 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transform-none">→</span>
           </Link>
         </div>
-        <p className="mb-4 flex items-center justify-between text-sm text-muted sm:hidden"><span>Swipe to explore all {services.length} services</span><span aria-hidden="true">← &nbsp; →</span></p>
-        <ul className="home-service-track" aria-label="Browse all event services" tabIndex={0}>
-          {homeServices.map((service, index) => <li key={service.slug} className={`home-service-slide${index >= featured.length ? " sm:hidden" : ""}`}><ServiceCard service={service} sizes="(min-width:640px) 45vw, (min-width:420px) 340px, 82vw" /></li>)}
-        </ul>
+        <HomeServiceCarousel featuredCount={featured.length}>
+          {homeServices.map(service => <ServiceCard key={service.slug} service={service} sizes="(min-width:640px) 45vw, (min-width:420px) 340px, 82vw" />)}
+        </HomeServiceCarousel>
       </div>
     </section>
     <section className="mx-auto max-w-6xl px-6 py-16 sm:px-8 sm:py-24"><p className="tag">How to book</p><h2 className="display mt-4 text-4xl sm:text-5xl">A clear plan from the first conversation.</h2><ol className="mt-10 grid gap-8 md:grid-cols-3">{workingProcess.map((step,index) => <li key={step.title} className="border-t border-rule pt-6"><p className="text-sm font-semibold text-wine">0{index+1}</p><h3 className="display mt-3 text-2xl">{step.title}</h3><p className="mt-3 text-base text-muted">{step.text}</p></li>)}</ol><a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-wine mt-9">Ask for a quotation</a></section>
