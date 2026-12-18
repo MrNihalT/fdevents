@@ -12,19 +12,19 @@ export async function Footer() {
   const services = await getAllServices();
   const { address } = site;
   return (
-    <footer className="wine-section on-dark relative mt-auto overflow-hidden">
+    <footer className="site-footer border-t border-rule bg-cream text-ink relative mt-auto overflow-hidden">
       {/* Closing call-to-action */}
       <div className="mx-auto grid max-w-[90rem] items-center gap-12 px-6 pb-20 pt-24 sm:px-8 lg:grid-cols-[1fr_auto]">
         <div>
           <p className="tag">Let&apos;s celebrate together</p>
-          <h2 className="display mt-6 max-w-4xl text-4xl text-cream sm:text-5xl">
+          <h2 className="display mt-6 max-w-4xl text-4xl text-ink sm:text-5xl">
             Tell us about <em>your event.</em>
           </h2>
           <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp">
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-wine">
               <WhatsAppIcon className="h-4 w-4" /> WhatsApp us
             </a>
-            <a href={`tel:${site.phoneRaw}`} className="btn btn-outline-light">
+            <a href={`tel:${site.phoneRaw}`} className="btn btn-outline">
               <PhoneIcon className="h-4 w-4" /> {site.phone}
             </a>
           </div>
@@ -32,19 +32,19 @@ export async function Footer() {
       </div>
 
       <div className="mx-auto max-w-[90rem] px-6 sm:px-8">
-        <div className="grid gap-12 border-t border-dashed border-cream/25 py-16 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_0.8fr_1.3fr]">
+        <div className="grid gap-12 border-t border-rule py-16 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_0.8fr_1.3fr]">
           <div>
-            <Logo light />
-            <p className="mt-6 max-w-sm text-[0.95rem] text-cream/70">{site.description}</p>
+            <Logo />
+            <p className="mt-6 max-w-sm text-[0.95rem] text-muted">{site.description}</p>
             <div className="mt-8">
-              <p className="label text-cream/60!">Follow our celebrations</p>
+              <p className="label text-muted!">Follow our celebrations</p>
               <div className="mt-4 flex flex-wrap items-center gap-4">
-                <SocialLinks tone="light" />
+                <SocialLinks tone="dark" />
                 <a
                   href={site.social.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-sm text-cream/75 transition-colors hover:text-mustard-soft"
+                  className="font-mono text-sm text-muted transition-colors hover:text-wine"
                 >
                   @{site.instagramHandle}
                 </a>
@@ -55,7 +55,7 @@ export async function Footer() {
           <FooterList title="Services">
             {services.map((s) => (
               <li key={s.slug}>
-                <Link href={`/services/${s.slug}`} className="text-cream/75 transition-colors hover:text-mustard-soft">
+                <Link href={`/services/${s.slug}`} className="text-muted transition-colors hover:text-wine">
                   {s.name}
                 </Link>
               </li>
@@ -63,10 +63,10 @@ export async function Footer() {
           </FooterList>
 
           <FooterList title="Explore">
-            <li><Link href="/planning-guide" className="text-cream/85 underline underline-offset-4">Event planning guide</Link></li>
+            <li><Link href="/planning-guide" className="text-muted underline underline-offset-4">Event planning guide</Link></li>
             {navLinks.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="text-cream/75 transition-colors hover:text-mustard-soft">
+                <Link href={l.href} className="text-muted transition-colors hover:text-wine">
                   {l.label}
                 </Link>
               </li>
@@ -75,40 +75,40 @@ export async function Footer() {
 
           <address className="not-italic">
             <h3 className="tag">Contact</h3>
-            <ul className="mt-6 space-y-4 text-[0.95rem] text-cream/80">
+            <ul className="mt-6 space-y-4 text-[0.95rem] text-muted">
               <li className="flex gap-3">
-                <PinIcon className="mt-1 h-4 w-4 shrink-0 text-mustard-soft" />
+                <PinIcon className="mt-1 h-4 w-4 shrink-0 text-wine" />
                 <span>
                   {address.street && <>{address.street}, </>}{address.locality},<br />
                   {address.district}, {address.region} {address.postalCode}
                 </span>
               </li>
               <li className="flex gap-3">
-                <PhoneIcon className="mt-1 h-4 w-4 shrink-0 text-mustard-soft" />
-                <a href={`tel:${site.phoneRaw}`} className="hover:text-mustard-soft">
+                <PhoneIcon className="mt-1 h-4 w-4 shrink-0 text-wine" />
+                <a href={`tel:${site.phoneRaw}`} className="hover:text-wine">
                   {site.phone}
                 </a>
               </li>
               <li className="flex gap-3">
-                <PhoneIcon className="mt-1 h-4 w-4 shrink-0 text-mustard-soft" />
-                <a href={`tel:${site.secondaryPhoneRaw}`} className="hover:text-mustard-soft">
+                <PhoneIcon className="mt-1 h-4 w-4 shrink-0 text-wine" />
+                <a href={`tel:${site.secondaryPhoneRaw}`} className="hover:text-wine">
                   {site.secondaryPhone}
                 </a>
               </li>
               <li className="flex gap-3">
-                <WhatsAppIcon className="mt-1 h-4 w-4 shrink-0 text-mustard-soft" />
-                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="hover:text-mustard-soft">
+                <WhatsAppIcon className="mt-1 h-4 w-4 shrink-0 text-wine" />
+                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="hover:text-wine">
                   WhatsApp {site.phone}
                 </a>
               </li>
               <li className="flex gap-3">
-                <MailIcon className="mt-1 h-4 w-4 shrink-0 text-mustard-soft" />
-                <a href={`mailto:${site.email}`} className="break-all hover:text-mustard-soft">
+                <MailIcon className="mt-1 h-4 w-4 shrink-0 text-wine" />
+                <a href={`mailto:${site.email}`} className="break-all hover:text-wine">
                   {site.email}
                 </a>
               </li>
               <li className="flex gap-3">
-                <ClockIcon className="mt-1 h-4 w-4 shrink-0 text-mustard-soft" />
+                <ClockIcon className="mt-1 h-4 w-4 shrink-0 text-wine" />
                 <span>Open every day · 8 AM – 9 PM</span>
               </li>
             </ul>
@@ -117,16 +117,16 @@ export async function Footer() {
 
         <div className="pb-8"><InstallApp /></div>
 
-        <nav aria-label="Areas we serve" className="border-t border-dashed border-cream/25 py-8">
+        <nav aria-label="Areas we serve" className="border-t border-rule py-8">
           <p className="flex flex-wrap items-baseline gap-x-5 gap-y-2 text-[0.95rem]">
-            <Link href="/event-management" className="tag mr-2 hover:text-cream">
+            <Link href="/event-management" className="tag mr-2 hover:text-wine">
               Event management in
             </Link>
             {locations.map((l) => (
               <Link
                 key={l.slug}
                 href={`/event-management/${l.slug}`}
-                className="text-cream/75 transition-colors hover:text-mustard-soft"
+                className="text-muted transition-colors hover:text-wine"
               >
                 {l.name}
               </Link>
@@ -134,7 +134,7 @@ export async function Footer() {
           </p>
         </nav>
 
-        <div className="flex flex-col items-center justify-between gap-3 border-t border-dashed border-cream/25 py-7 font-mono text-xs uppercase tracking-[0.12em] text-cream/55 sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-rule py-7 font-mono text-xs uppercase tracking-[0.12em] text-muted sm:flex-row">
           <p>
             © <CopyrightYear /> {site.name} · Wayanad, Kerala
           </p>
@@ -144,7 +144,7 @@ export async function Footer() {
               href="https://nihalt.in"
               target="_blank"
               rel="noopener"
-              className="text-mustard-soft underline decoration-mustard-soft/50 underline-offset-4 hover:text-cream"
+              className="text-wine underline decoration-rule underline-offset-4 hover:text-wine"
             >
               nihalt.in
             </a>
@@ -159,7 +159,7 @@ function FooterList({ title, children }: { title: string; children: React.ReactN
   return (
     <div>
       <h3 className="tag">{title}</h3>
-      <ul className="mt-6 space-y-2.5 text-[0.95rem]">{children}</ul>
+      <ul className="mt-6 footer-links space-y-2.5 text-[0.95rem]">{children}</ul>
     </div>
   );
 }

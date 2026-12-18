@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { Ornament } from "@/components/ornament";
 import { adminConfigured, isAdmin } from "@/lib/auth";
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
 
 export default function AdminPage() {
   return (
-    <section className="mx-auto max-w-6xl px-5 pb-24 pt-36 sm:px-8">
+    <section className="admin-shell mx-auto max-w-6xl px-5 pb-24 pt-36 sm:px-8">
       <header className="mb-12 text-center">
         <p className="tag">Dashboard</p>
         <h1 className="display mt-4 text-5xl">
@@ -62,6 +63,7 @@ export default function AdminPage() {
 }
 
 async function AdminContent() {
+  await connection();
   const signedIn = await isAdmin();
   if (!adminConfigured()) {
     return (
@@ -314,8 +316,8 @@ async function AdminContent() {
       </section>
       <div className="grid gap-10 lg:grid-cols-2">
         <AddPhotoForm categories={[...galleryCategories]} />
+        <AddReviewForm />
       </div>
-      <AddReviewForm />
 
       <div>
         <h2 className="display mb-6 text-3xl">
@@ -323,16 +325,16 @@ async function AdminContent() {
         </h2>
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
           {photos.map((p) => (
-            <li key={p.id} className="bg-parchment p-2">
+            <li key={p.id} className="admin-photo-card overflow-hidden rounded-xl border border-rule bg-card p-3">
               <Image
                 src={p.imageUrl}
                 alt={p.title}
                 width={300}
                 height={220}
-                className="aspect-[4/3] w-full object-cover"
+                className="aspect-[4/3] w-full rounded-lg object-cover"
               />
-              <p className="mt-2 truncate text-sm">{p.title}</p>
-              <p className="text-[0.6rem] font-medium uppercase tracking-[0.25em] text-mustard">
+              <p className="mt-3 line-clamp-2 text-sm font-medium">{p.title}</p>
+              <p className="mt-2 inline-flex rounded-full border border-rule bg-cream px-2.5 py-1 text-xs text-muted">
                 {p.category}
               </p>
               <DeleteButton
@@ -349,7 +351,7 @@ async function AdminContent() {
         <h2 className="display mb-6 text-3xl">Reviews ({reviews.length})</h2>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {reviews.map((r) => (
-            <li key={r.id} className="bg-parchment p-4">
+            <li key={r.id} className="rounded-xl border border-rule bg-card p-5">
               <p className="text-mustard">{"★".repeat(r.rating)}</p>
               <p className="mt-1 line-clamp-3 text-sm italic">“{r.quote}”</p>
               <p className="mt-2 text-sm font-medium">{r.name}</p>

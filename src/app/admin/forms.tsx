@@ -52,23 +52,24 @@ export function AddPhotoForm({ categories }: { categories: string[] }) {
   const ref = useResetOnSuccess(state);
 
   return (
-    <form ref={ref} action={action} className="card-retro space-y-6 bg-cream p-8">
+    <form ref={ref} action={action} className="card-retro space-y-6 bg-card p-6 sm:p-8">
       <h2 className="display text-3xl">Add a work photo</h2>
       <label className="block">
         <Label>Title *</Label>
         <input name="title" required className="field" placeholder="e.g. Reception stage at Kalpetta" />
       </label>
-      <label className="block">
-        <Label>Category *</Label>
-        <select name="category" required className="field" defaultValue="">
-          <option value="" disabled>
-            Choose…
-          </option>
-          {categories.map((c) => (
-            <option key={c}>{c}</option>
+      <fieldset>
+        <legend className="label">Category *</legend>
+        <div className="grid grid-cols-2 gap-2.5">
+          {categories.map((category) => (
+            <label key={category} className="category-choice relative flex min-h-12 cursor-pointer items-center gap-2.5 rounded-lg border border-rule bg-card px-3 py-3 text-sm text-muted transition-colors has-checked:border-wine has-checked:bg-parchment has-checked:text-ink has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-wine">
+              <input type="radio" name="category" value={category} required className="peer sr-only" />
+              <span aria-hidden="true" className="h-3 w-3 shrink-0 rounded-full border border-rule peer-checked:border-wine peer-checked:bg-wine" />
+              <span>{category}</span>
+            </label>
           ))}
-        </select>
-      </label>
+        </div>
+      </fieldset>
       <label className="block">
         <Label>Upload photo (JPG / PNG / WEBP, max 4 MB)</Label>
         <input name="file" type="file" required accept="image/jpeg,image/png,image/webp,image/avif" className="field" />
@@ -86,7 +87,7 @@ export function AddReviewForm() {
   const ref = useResetOnSuccess(state);
 
   return (
-    <form ref={ref} action={action} className="card-retro space-y-6 bg-cream p-8">
+    <form ref={ref} action={action} className="card-retro space-y-6 bg-card p-6 sm:p-8">
       <h2 className="display text-3xl">Add a client review</h2>
       <div className="grid gap-6 sm:grid-cols-2">
         <label className="block">
@@ -129,7 +130,7 @@ export function DeleteButton({ action, label }: { action: () => Promise<void>; l
       onClick={() => {
         if (confirm(`Delete “${label}”?`)) start(() => action());
       }}
-      className="mt-1 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-red-700 hover:underline disabled:opacity-50"
+      className="mt-3 inline-flex min-h-10 items-center rounded-md border border-rule px-3 text-xs font-medium text-muted transition-colors hover:border-red-300 hover:bg-red-50 hover:text-red-700 disabled:opacity-50"
     >
       {pending ? "Deleting…" : "Delete"}
     </button>

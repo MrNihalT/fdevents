@@ -1,6 +1,6 @@
 /* Only cache the self-contained offline page. Live pages, RSC responses, uploads,
  * admin sessions and form submissions always go to the network. */
-const CACHE = "fd-events-offline-v3";
+const CACHE = "fd-events-offline-v4";
 const OFFLINE = "/offline.html";
 
 self.addEventListener("install", (event) => {

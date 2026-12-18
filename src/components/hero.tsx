@@ -74,14 +74,14 @@ export function Hero({ promotion }: { promotion?: Promotion | null }) {
   return (
     <section
       ref={ref}
-      className={`relative isolate flex min-h-[640px] items-end overflow-hidden bg-ink lg:min-h-[720px] lg:items-center ${seasonal ? "min-h-svh py-12" : "h-svh max-h-[1050px]"}`}
+      className={`relative isolate flex min-h-[640px] items-end overflow-hidden bg-cream lg:min-h-[720px] lg:items-center ${seasonal ? "min-h-svh py-12" : "h-svh max-h-[1050px]"}`}
       aria-roledescription="carousel"
       aria-label="FD Events celebrations"
     >
       {/* Wine glow behind the arch */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-20 hidden bg-[radial-gradient(ellipse_45%_60%_at_74%_55%,rgb(110_36_50/0.55),transparent_70%)] lg:block"
+        className="absolute inset-0 -z-20 hidden bg-[radial-gradient(ellipse_45%_60%_at_74%_55%,rgb(216_204_188/0.20),transparent_70%)] lg:block"
       />
 
       {/* Photo: full-bleed on phones, an arch window on desktop */}
@@ -154,17 +154,17 @@ export function Hero({ promotion }: { promotion?: Promotion | null }) {
 
       {/* Social rail */}
       <div className="absolute left-6 top-1/2 hidden -translate-y-1/2 flex-col items-center gap-5 xl:flex">
-        <span className="h-16 w-px bg-cream/40" />
+        <span className="h-16 w-px bg-ink/20" />
         <div className="[&_ul]:flex-col">
-          <SocialLinks tone="light" size="sm" />
+          <SocialLinks tone="dark" size="sm" />
         </div>
-        <span className="h-16 w-px bg-cream/40" />
+        <span className="h-16 w-px bg-ink/20" />
       </div>
 
       <div
         className={`mx-auto w-full max-w-[90rem] px-6 pb-10 sm:px-8 sm:pb-16 lg:pb-0 lg:pt-20 xl:pl-24 ${seasonal ? "pt-28" : ""}`}
       >
-        <div className="on-dark max-w-4xl text-cream lg:max-w-[50%] xl:max-w-[54%]">
+        <div className="hero-copy max-w-4xl text-cream lg:text-ink lg:max-w-[50%] xl:max-w-[54%]">
           {/* The page's real H1 carries the search phrase; the big line below is the visual headline. */}
           <p className="tag mb-5 max-w-md text-sm leading-relaxed sm:mb-6 sm:max-w-none">
             {seasonal ? promotion.season || "In season" : "FD Events · Wayanad, Kerala"}
@@ -182,11 +182,11 @@ export function Hero({ promotion }: { promotion?: Promotion | null }) {
               </span>
             ))}
           </h1>
-          <p className={`mt-6 max-w-lg text-cream/85 ${seasonal ? "text-base" : "hidden text-lg sm:block"}`}>
+          <p className={`mt-6 max-w-lg text-cream/85 lg:text-muted ${seasonal ? "text-base" : "hidden text-lg sm:block"}`}>
             {seasonal ? promotion.details : <>Plan your wedding, reception or family event with {site.name}. Tell us your date, venue and guest count to get started.</>}
           </p>
           <div className="mt-8 flex flex-col gap-3 pr-1 sm:mt-10 sm:flex-row sm:gap-4 sm:pr-0">
-            <a href={whatsappLink(seasonal ? `Hello FD Events! I’d like to enquire about ${promotion.heading}.` : undefined)} target="_blank" rel="noopener noreferrer" className="btn btn-cream">
+            <a href={whatsappLink(seasonal ? `Hello FD Events! I’d like to enquire about ${promotion.heading}.` : undefined)} target="_blank" rel="noopener noreferrer" className="btn btn-wine">
               <WhatsAppIcon className="h-4 w-4" /> {seasonal ? "Enquire about this event" : "Plan your event"}
             </a>
             <Link href="/services" className="btn btn-outline-light">
@@ -204,7 +204,7 @@ export function Hero({ promotion }: { promotion?: Promotion | null }) {
           </div>
         </div>
       </div>
-      <button type="button" onClick={() => setPaused(value => !value)} aria-label={paused ? "Play slideshow" : "Pause slideshow"} className="absolute bottom-2 right-6 z-10 min-h-11 cursor-pointer px-3 font-mono text-xs text-cream/80 sm:right-8">
+      <button type="button" onClick={() => setPaused(value => !value)} aria-label={paused ? "Play slideshow" : "Pause slideshow"} className="absolute bottom-2 right-6 z-10 min-h-11 cursor-pointer px-3 font-mono text-xs text-cream/80 lg:text-muted sm:right-8">
         {paused ? "Play" : "Pause"}
       </button>
     </section>

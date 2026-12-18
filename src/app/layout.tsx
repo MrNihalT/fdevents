@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda } from "next/font/google";
+import { Cormorant } from "next/font/google";
 import { SeasonalOffer } from "@/components/seasonal-offer";
 import { getManagedContent } from "@/lib/content/managed";
 import { Footer } from "@/components/footer";
@@ -11,11 +11,10 @@ import { WhatsAppFloat } from "@/components/whatsapp";
 import { site } from "@/config/site";
 import "./globals.css";
 
-const bodoni = Bodoni_Moda({
-  variable: "--font-bodoni",
+const cormorant = Cormorant({
+  variable: "--font-cormorant",
   subsets: ["latin"],
   style: ["normal", "italic"],
-  axes: ["opsz"],
   display: "swap",
 });
 
@@ -89,13 +88,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#6e2432",
+  themeColor: "#66503d",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const { activePromotion } = await getManagedContent();
   return (
-    <html lang="en-IN" className={`${bodoni.variable} antialiased`}>
+    <html lang="en-IN" className={`${cormorant.variable} antialiased`}>
       <body className="flex min-h-screen flex-col">
         <a
           href="#main"

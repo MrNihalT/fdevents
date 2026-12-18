@@ -26,7 +26,7 @@ export function PageHero({
 }) {
   const trail = [{ name: "Home", path: "/" }, ...crumbs];
   return (
-    <section className="relative isolate flex min-h-[420px] items-end overflow-hidden bg-ink pb-16 pt-40 text-cream sm:min-h-[480px] sm:pb-20">
+    <section className="relative isolate flex min-h-[420px] items-end overflow-hidden bg-wine-deep pb-16 pt-40 text-cream sm:min-h-[480px] sm:pb-20">
       <JsonLd data={breadcrumbJsonLd(trail)} />
       <div className="absolute inset-0 -z-10">
         <Image
@@ -40,7 +40,7 @@ export function PageHero({
           className="object-cover"
           style={{ objectPosition: imagePosition }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/35 to-ink/25" />
+        <div className="absolute inset-0 bg-gradient-to-t from-wine-deep/90 via-wine-deep/35 to-wine-deep/25" />
       </div>
       <div className="on-dark mx-auto w-full max-w-[90rem] px-6 sm:px-8">
         <nav aria-label="Breadcrumb">

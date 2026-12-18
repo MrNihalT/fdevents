@@ -19,7 +19,7 @@ function worker({ offline = false, cached = new Response("Offline contacts") } =
     },
     caches: {
       open: async () => ({ add: async (path) => added.push(path), match: async () => cached }),
-      keys: async () => ["fd-events-offline-v0", "fd-events-offline-v3", "unrelated-cache"],
+      keys: async () => ["fd-events-offline-v0", "fd-events-offline-v3", "fd-events-offline-v4", "unrelated-cache"],
       delete: async (key) => deleted.push(key),
     },
     fetch: async () => { if (offline) throw new TypeError("Offline"); return network; },
@@ -49,7 +49,7 @@ test("activation removes only old FD Events offline caches", async () => {
   let completion;
   w.listeners.activate({ waitUntil: (promise) => { completion = promise; } });
   await completion;
-  assert.deepEqual(w.deleted, ["fd-events-offline-v0"]);
+  assert.deepEqual(w.deleted, ["fd-events-offline-v0", "fd-events-offline-v3"]);
   assert.equal(w.claimed(), true);
 });
 

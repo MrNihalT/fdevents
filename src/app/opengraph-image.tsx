@@ -16,7 +16,7 @@ export default function Image() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#43141e",
+          background: "#403329",
           padding: 40,
         }}
       >
@@ -28,21 +28,21 @@ export default function Image() {
             flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
-            border: "2px solid #e4b860",
-            background: "radial-gradient(ellipse at 30% 0%, #8a3443 0%, #43141e 75%)",
-            color: "#f4ebdb",
+            border: "2px solid #dac9b0",
+            background: "radial-gradient(ellipse at 30% 0%, #75614e 0%, #403329 75%)",
+            color: "#f5f0e7",
             textAlign: "center",
           }}
         >
-          <div style={{ fontSize: 30, letterSpacing: 10, color: "#e4b860", textTransform: "uppercase" }}>
+          <div style={{ fontSize: 30, letterSpacing: 10, color: "#dac9b0", textTransform: "uppercase" }}>
             Wayanad · Kerala
           </div>
           <div style={{ fontSize: 120, fontWeight: 700, marginTop: 10, letterSpacing: 6 }}>{site.name.toUpperCase()}</div>
-          <div style={{ width: 360, height: 2, background: "#e4b860", margin: "20px 0" }} />
-          <div style={{ fontSize: 34, maxWidth: 900, color: "#eadcc1" }}>
+          <div style={{ width: 360, height: 2, background: "#dac9b0", margin: "20px 0" }} />
+          <div style={{ fontSize: 34, maxWidth: 900, color: "#e9dfcf" }}>
             Weddings · Catering · Stage & Décor · Mehandi · Music · Vehicles
           </div>
-          <div style={{ fontSize: 30, marginTop: 30, color: "#e4b860" }}>{`WhatsApp ${site.phone}`}</div>
+          <div style={{ fontSize: 30, marginTop: 30, color: "#dac9b0" }}>{`WhatsApp ${site.phone}`}</div>
         </div>
       </div>
     ),

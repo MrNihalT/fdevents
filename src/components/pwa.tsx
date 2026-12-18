@@ -58,8 +58,8 @@ export function InstallApp() {
 
   if (installed) return null;
   return (
-    <div className="max-w-xl text-sm text-cream/80">
-      <button type="button" onClick={install} className="btn btn-outline-light" aria-expanded={prompt ? undefined : showHelp} aria-controls={prompt ? undefined : "install-help"}>
+    <div className="max-w-xl text-sm text-muted">
+      <button type="button" onClick={install} className="btn btn-outline" aria-expanded={prompt ? undefined : showHelp} aria-controls={prompt ? undefined : "install-help"}>
         Add FD Events to your home screen
       </button>
       {showHelp && (

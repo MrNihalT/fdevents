@@ -31,7 +31,7 @@ export function Header() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300 ${
+        className={`${pathname === "/" && !solid ? "home-header" : ""} fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300 ${
           solid
             ? "bg-cream/95 py-3 shadow-[0_1px_0_var(--color-rule)] backdrop-blur-md"
             : "bg-gradient-to-b from-ink/55 to-transparent py-6"
