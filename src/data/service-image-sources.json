@@ -36,7 +36,7 @@
   },
   {
     "service": "food-dessert-counter",
-    "file": "malabar-desserts",
+    "file": "premium-dessert-counter",
     "source": "AI-generated with built-in image_gen",
     "promptFile": "output/imagegen/service-prompts.json",
     "usage": "Illustrative service image; not actual FD Events staff, venue or client work."

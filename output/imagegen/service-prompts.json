@@ -31,6 +31,12 @@
       "service": "birthday-parties",
       "prompt": "Use case: photorealistic-natural. Asset type: premium Kerala event website service photograph, landscape 3:2. Primary request: beautifully styled intimate birthday party at an elegant Kerala garden venue, not a generic family stock photograph. A refined ivory and muted peach balloon installation frames a simple round cake table, tasteful white flowers and tropical greenery, small elegant two-tier cake and neatly arranged treats. Warm festoon lights, softly blurred coconut palms and tiled veranda behind, evening golden hour, relaxed premium local celebration, charming and joyful but visually restrained. Editorial event decor photography with realistic materials and soft natural highlights, uncluttered, no people. Main installation and cake comfortably framed centrally for a 16:10 service card crop. No numerals, no birthday lettering, no text, no brands, no watermark, no collage.",
       "path": "public/images/optimized/kerala-private-party.webp"
+    },
+    {
+      "key": "premium-dessert-counter",
+      "service": "food-dessert-counter",
+      "prompt": "Use case: photorealistic-natural. Asset type: premium Kerala wedding event website service image, landscape 3:2, a single editorial food photograph. Primary request: exceptionally appetising premium dessert counter featuring pudding, ice cream and jalebi, replacing a traditional payasam and halwa spread. Arrange elegant individual caramel custard puddings on small ivory plates, a glass dessert coupe with scoops of pistachio and vanilla ice cream, a neat silver tray of vivid amber freshly fried jalebi, small clear glasses of layered chocolate and mango pudding. Authentic upscale Kerala Malabar wedding reception dessert presentation, ivory linen, restrained brass accents, softly blurred warm reception lights, tasteful premium hospitality magazine photography. Three-quarter close view, rich realistic edible textures, visible caramel gloss, delicate ice cream texture and crispy jalebi coils, soft natural highlights, restrained colour grading. Clearly distinct desserts without overcrowding. Keep dishes centered within the middle 80 percent with generous margins for a 16:10 website card crop. No people, no text, no branding, no watermark, no collage, no cartoon, no plastic-looking food.",
+      "path": "public/images/optimized/premium-dessert-counter.webp"
     }
   ]
 }

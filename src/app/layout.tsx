@@ -78,9 +78,9 @@ export const metadata: Metadata = {
   },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
-    ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION && {
-      other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION },
-    }),
+    other: {
+      "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION || "E344AE1E27571A35162E96DE5811E204",
+    },
   },
   formatDetection: { telephone: true, email: true, address: true },
   category: "Event Management",

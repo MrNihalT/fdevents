@@ -180,8 +180,8 @@ export const services: Service[] = [
     name: "Food & Desserts",
     title: "Food & Dessert Counters",
     icon: "cake",
-    image: img("malabar-desserts"),
-    imageAlt: "Illustration of a Malabar dessert counter with payasam, halwa, unnakkaya and chatti pathiri",
+    image: img("premium-dessert-counter"),
+    imageAlt: "Illustration of a premium dessert counter with caramel pudding, ice cream, jalebi and layered dessert glasses",
     imageIsIllustration: true,
     excerpt:
       "Dessert tables, ice-cream counters, payasam stations, chocolate fountains and wedding cakes.",
