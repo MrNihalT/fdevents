@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { InstagramButton } from "./social";
 import { JsonLd, breadcrumbJsonLd } from "./json-ld";
 import { MaskReveal } from "./motion";
 
@@ -15,6 +16,7 @@ export function PageHero({
   imagePosition = "50% 50%",
   crumbs,
   children,
+  showInstagramReels = false,
 }: {
   tag: string;
   title: ReactNode;
@@ -23,6 +25,7 @@ export function PageHero({
   imagePosition?: string;
   crumbs: Crumb[];
   children?: ReactNode;
+  showInstagramReels?: boolean;
 }) {
   const trail = [{ name: "Home", path: "/" }, ...crumbs];
   return (
@@ -72,6 +75,11 @@ export function PageHero({
           <MaskReveal delay={0.15}>{title}</MaskReveal>
         </h1>
         {children && <div className="mt-6 max-w-2xl text-lg text-cream/80">{children}</div>}
+        {showInstagramReels && (
+          <div className="mt-5">
+            <InstagramButton tone="light" reels showHandle />
+          </div>
+        )}
       </div>
     </section>
   );

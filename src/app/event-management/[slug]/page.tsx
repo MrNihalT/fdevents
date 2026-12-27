@@ -58,7 +58,7 @@ export default async function LocationPage({ params }: PageProps<"/event-managem
     <>
       <JsonLd data={locationJsonLd(l)} />
       <JsonLd data={faqJsonLd(l.faqs)} />
-      <PageHero
+      <PageHero showInstagramReels
         tag={`${l.name} · ${l.district}`}
         title={l.title}
         image={l.image}

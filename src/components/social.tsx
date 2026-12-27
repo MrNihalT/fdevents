@@ -1,33 +1,39 @@
 import { site } from "@/config/site";
 import { InstagramIcon } from "./icons";
 
-const links = [
-  { name: "Instagram", href: site.social.instagram, Icon: InstagramIcon },
-];
+type ButtonStyle = { tone?: "dark" | "light"; size?: "sm" | "md" };
 
-/** Round outlined social buttons. `tone` picks colours for light or dark backgrounds. */
-export function SocialLinks({ tone = "dark", size = "md" }: { tone?: "dark" | "light"; size?: "sm" | "md" }) {
+export function InstagramButton({ tone = "dark", size = "md", reels = false, showHandle = false }: ButtonStyle & { reels?: boolean; showHandle?: boolean }) {
   const box = size === "sm" ? "h-9 w-9" : "h-11 w-11";
   const icon = size === "sm" ? "h-4 w-4" : "h-[1.15rem] w-[1.15rem]";
   const colors =
     tone === "light"
-      ? "border-cream/40 text-cream hover:border-mustard-soft hover:bg-mustard-soft hover:text-wine-deep"
-      : "border-ink/30 text-ink hover:border-wine hover:bg-wine hover:text-cream";
+      ? "border-cream/40 text-cream group-hover:border-mustard-soft group-hover:bg-mustard-soft group-hover:text-wine-deep"
+      : "border-ink/30 text-ink group-hover:border-wine group-hover:bg-wine group-hover:text-cream";
+  return (
+    <a
+      href={reels ? new URL("reels/", site.social.instagram).href : site.social.instagram}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={showHandle ? `@${site.instagramHandle} on Instagram${reels ? " Reels" : ""} (opens in a new tab)` : `${site.name} on Instagram`}
+      className="group inline-flex items-center gap-4 rounded-full align-middle"
+    >
+      <span className={`grid shrink-0 place-items-center rounded-full border transition-colors duration-300 ${box} ${colors}`}>
+        <InstagramIcon className={icon} />
+      </span>
+      {showHandle && (
+        <span className={`font-mono text-sm group-hover:underline underline-offset-4 ${tone === "light" ? "text-cream" : "text-muted"}`}>
+          @{site.instagramHandle}
+        </span>
+      )}
+    </a>
+  );
+}
+
+export function SocialLinks(props: ButtonStyle) {
   return (
     <ul className="flex items-center gap-2.5">
-      {links.map(({ name, href, Icon }) => (
-        <li key={name}>
-          <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${site.name} on ${name}`}
-            className={`grid place-items-center rounded-full border transition-colors duration-300 ${box} ${colors}`}
-          >
-            <Icon className={icon} />
-          </a>
-        </li>
-      ))}
+      <li><InstagramButton {...props} /></li>
     </ul>
   );
 }

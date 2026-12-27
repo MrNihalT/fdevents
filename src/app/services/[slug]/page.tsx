@@ -53,7 +53,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   return (
     <>
       <JsonLd data={serviceJsonLd(service)} />
-      <PageHero
+      <PageHero showInstagramReels
         tag={service.name}
         title={service.title}
         image={service.image}

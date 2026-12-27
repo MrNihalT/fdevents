@@ -22,7 +22,7 @@ export default async function AlbumsPage() {
   return (
     <>
       <JsonLd data={imageGalleryJsonLd(items)} />
-      <PageHero
+      <PageHero showInstagramReels
         tag="Our albums"
         title={
           <>

@@ -22,7 +22,7 @@ export default async function ServicesPage() {
   const services = await getAllServices();
   return (
     <>
-      <PageHero
+      <PageHero showInstagramReels
         tag="What we offer"
         title={
           <>

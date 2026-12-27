@@ -48,7 +48,7 @@ export default function AreasPage() {
   return (
     <>
       <JsonLd data={faqJsonLd(faqs)} />
-      <PageHero
+      <PageHero showInstagramReels
         tag="Areas we serve"
         title={
           <>

@@ -6,7 +6,7 @@ import { whatsappLink } from "@/lib/whatsapp";
 import { ClockIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "./icons";
 import { InstallApp } from "./pwa";
 import { Logo } from "./logo";
-import { SocialLinks } from "./social";
+import { InstagramButton } from "./social";
 
 export async function Footer() {
   const services = await getAllServices();
@@ -38,16 +38,8 @@ export async function Footer() {
             <p className="mt-6 max-w-sm text-[0.95rem] text-muted">{site.description}</p>
             <div className="mt-8">
               <p className="label text-muted!">Follow our celebrations</p>
-              <div className="mt-4 flex flex-wrap items-center gap-4">
-                <SocialLinks tone="dark" />
-                <a
-                  href={site.social.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-mono text-sm text-muted transition-colors hover:text-wine"
-                >
-                  @{site.instagramHandle}
-                </a>
+              <div className="mt-4">
+                <InstagramButton showHandle />
               </div>
             </div>
           </div>
