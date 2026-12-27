@@ -1,4 +1,5 @@
 "use client";
+import { ReviewRating } from "@/components/review-rating";
 import { useActionState } from "react";
 import type { ReviewEditor } from "@/lib/content/managed-types";
 import { submitReviewAction } from "./actions";
@@ -31,16 +32,7 @@ export function GuestReviewForm({ token, editor }: { token?: string; editor?: Re
           <span className="mt-2 block text-sm text-muted">Received a personal link? Open it to go straight to your review.</span>
         </label>
       )}
-      <label className="block">
-        <span className="label">Your rating</span>
-        <select name="rating" defaultValue={editor?.review?.rating ?? 5} className="field">
-          {[5, 4, 3, 2, 1].map((n) => (
-            <option key={n} value={n}>
-              {n} {n === 1 ? "star" : "stars"}
-            </option>
-          ))}
-        </select>
-      </label>
+      <ReviewRating defaultValue={editor?.review?.rating} />
       <label className="block">
         <span className="label">Tell us about your celebration</span>
         <textarea

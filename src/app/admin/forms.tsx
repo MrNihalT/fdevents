@@ -1,4 +1,5 @@
 "use client";
+import { ReviewRating } from "@/components/review-rating";
 
 import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useRef, useTransition } from "react";
@@ -99,16 +100,7 @@ export function AddReviewForm() {
           <input name="event" className="field" placeholder="e.g. Wedding · Sulthan Bathery" />
         </label>
       </div>
-      <label className="block">
-        <Label>Rating *</Label>
-        <select name="rating" defaultValue="5" className="field">
-          {[5, 4, 3, 2, 1].map((n) => (
-            <option key={n} value={n}>
-              {"★".repeat(n)} ({n})
-            </option>
-          ))}
-        </select>
-      </label>
+      <ReviewRating />
       <label className="block">
         <Label>Review *</Label>
         <textarea name="quote" required rows={4} className="field resize-none" />

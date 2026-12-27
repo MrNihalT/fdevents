@@ -464,3 +464,67 @@ body {
 .service-swipe-control:disabled { opacity: .35; }
 .service-swipe-control:not(:disabled):hover { background: var(--color-parchment); }
 @media (prefers-reduced-motion: reduce) { .service-swipe-control { transition: none; } }
+
+/* The radio group keeps native arrow-key navigation and form reset behavior. */
+.review-rating { min-width: 0; }
+.rating-options {
+  position: relative;
+  display: flex;
+  width: min(100%, 16.5rem);
+  margin: .5rem 0 1.7rem;
+  padding: .15rem;
+  border: 1px solid var(--color-rule);
+  border-radius: .9rem;
+  background: var(--color-parchment);
+}
+.rating-option {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  min-height: 3rem;
+  place-items: center;
+  border-radius: .65rem;
+  cursor: pointer;
+}
+.rating-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.rating-option svg {
+  width: 1.85rem;
+  fill: transparent;
+  stroke: var(--color-mustard);
+  transition: fill .12s ease, transform .12s ease;
+}
+.rating-option:has(:checked) svg,
+.rating-option:has(~ .rating-option :checked) svg {
+  fill: var(--color-mustard);
+}
+.rating-option:has(:focus-visible) {
+  outline: 2px solid var(--color-wine);
+  outline-offset: -2px;
+}
+.rating-caption, .rating-hint {
+  position: absolute;
+  top: calc(100% + .35rem);
+  left: .15rem;
+  font-size: .875rem;
+  color: var(--color-muted);
+  pointer-events: none;
+}
+.rating-caption, .rating-options:has(:checked) .rating-hint { display: none; }
+.rating-option:has(:checked) .rating-caption { display: block; }
+@media (hover: hover) and (pointer: fine) {
+  .rating-options:has(.rating-option:hover) svg { fill: transparent; }
+  .rating-options .rating-option:hover svg,
+  .rating-options .rating-option:has(~ .rating-option:hover) svg { fill: var(--color-mustard); }
+  .rating-option:hover svg { transform: scale(1.1); }
+  .rating-options:has(.rating-option:hover) :is(.rating-caption, .rating-hint) { display: none; }
+  .rating-options:has(.rating-option:hover) .rating-option:hover .rating-caption { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rating-option svg { transition: none; }
+  .rating-option:hover svg { transform: none; }
+}
