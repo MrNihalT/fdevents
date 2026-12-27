@@ -13,6 +13,7 @@ import type {
   Reel,
   GuestReview,
   Invitation,
+  ReviewEditor,
 } from "./managed-types";
 
 export const MANAGED_TAG = "managed-content";
@@ -156,12 +157,13 @@ export async function getInvitations() {
     codeHash: r.code_hash,
     expiresAt: r.expires_at,
     usedAt: r.used_at,
+    reusable: r.reusable,
     revoked: r.revoked,
     expired: Date.parse(r.expires_at) < Date.now(),
   })) as (Invitation & { expired: boolean })[];
 }
-export async function createInvitation(name: string, event: string) {
-  const code = randomBytes(12)
+export async function createInvitation(name: string, event: string, reusable = false) {
+  const code = reusable ? randomBytes(16).toString("hex") : randomBytes(12)
     .toString("hex")
     .toUpperCase()
     .match(/.{1,4}/g)!
@@ -170,6 +172,7 @@ export async function createInvitation(name: string, event: string) {
     id: randomUUID(),
     name,
     event,
+    reusable,
     codeHash: hashCode(code),
     expiresAt: new Date(Date.now() + 30 * 86400000).toISOString(),
   };
@@ -184,6 +187,7 @@ export async function createInvitation(name: string, event: string) {
         id: invite.id,
         name,
         event,
+        reusable,
         code_hash: invite.codeHash,
         expires_at: invite.expiresAt,
       });
@@ -208,57 +212,82 @@ export async function revokeInvitation(id: string) {
     .eq("id", id);
   if (error) throw error;
 }
-export async function submitInvitedReview(
-  code: string,
-  rating: number,
-  quote: string,
-) {
-  // Validate at the data boundary as well as in the public Server Action.
-  if (!/^[A-Fa-f0-9]{24}$/.test(code.replace(/[-\s]/g, "")) ||
+function activeInvitation(s: Store, hash: string) {
+  return s.invitations.find(i =>
+    i.codeHash === hash && !i.revoked && Date.parse(i.expiresAt) > Date.now()
+  );
+}
+
+export async function getReviewEditor(token: string): Promise<ReviewEditor | null> {
+  if (!/^[a-f0-9]{32}$/i.test(token)) return null;
+  const hash = hashCode(token);
+  if (usingSupabase) {
+    const { data, error } = await sb().rpc("get_invited_review", { p_code_hash: hash });
+    if (error) throw error;
+    return data as ReviewEditor | null;
+  }
+  const s = await read();
+  const invite = activeInvitation(s, hash);
+  if (!invite?.reusable) return null;
+  const review = s.entries.find(e => e.id === invite.id && e.kind === "guest-review")?.payload as GuestReview | undefined;
+  if (invite.usedAt && !review) return null;
+  return {
+    name: invite.name,
+    event: invite.event,
+    review: review ? { rating: review.rating, quote: review.quote, status: review.status } : null,
+  };
+}
+
+export async function submitInvitedReview(code: string, rating: number, quote: string) {
+  const normalized = code.replace(/[-\s]/g, "");
+  if (!/^(?:[a-f0-9]{24}|[a-f0-9]{32})$/i.test(normalized) ||
       !Number.isInteger(rating) || rating < 1 || rating > 5 ||
       quote.trim().length < 10 || quote.length > 2000) {
     throw new Error("Invalid review submission.");
   }
   const codeHash = hashCode(code);
+  quote = quote.trim();
   if (usingSupabase) {
     const { error } = await sb().rpc("submit_invited_review", {
-      p_code_hash: codeHash,
-      p_rating: rating,
-      p_quote: quote,
+      p_code_hash: codeHash, p_rating: rating, p_quote: quote,
     });
-    if (error)
-      throw new Error(
-        "This code is invalid, expired or already used. Ask FD Events for a new invitation.",
-      );
+    if (error) throw error;
     return;
   }
   await mutate((s) => {
-    const i = s.invitations.find(
-      (i) =>
-        i.codeHash === codeHash &&
-        !i.usedAt &&
-        !i.revoked &&
-        Date.parse(i.expiresAt) > Date.now(),
-    );
-    if (!i)
-      throw new Error(
-        "This code is invalid, expired or already used. Ask FD Events for a new invitation.",
-      );
+    const i = activeInvitation(s, codeHash);
+    if (!i) throw new Error("Invalid invitation.");
+    const entry = s.entries.find(e => e.id === i.id && e.kind === "guest-review");
+    if (i.usedAt && (!i.reusable || !entry)) throw new Error("Invalid invitation.");
+    if (entry) {
+      const review = entry.payload as GuestReview;
+      if (review.rating !== rating || review.quote !== quote)
+        entry.payload = { ...review, rating, quote, status: "pending" };
+      return;
+    }
     i.usedAt = new Date().toISOString();
     const review: GuestReview = {
-      id: i.id,
-      name: i.name,
-      event: i.event,
-      rating,
-      quote,
-      status: "pending",
-      createdAt: i.usedAt,
+      id: i.id, name: i.name, event: i.event, rating, quote,
+      status: "pending", createdAt: i.usedAt,
     };
-    s.entries.unshift({
-      id: review.id,
-      kind: "guest-review",
-      payload: review,
-      created_at: i.usedAt,
-    });
+    s.entries.unshift({ id: i.id, kind: "guest-review", payload: review, created_at: i.usedAt });
   });
+}
+
+export async function approveGuestReview(expected: GuestReview) {
+  const changed = "This review has changed. Refresh the dashboard to read the latest version.";
+  if (!usingSupabase)
+    return mutate(s => {
+      const entry = s.entries.find(e => e.kind === "guest-review" && e.id === expected.id);
+      const review = entry?.payload as GuestReview | undefined;
+      if (!review || review.status !== "pending" || review.rating !== expected.rating || review.quote !== expected.quote)
+        throw new Error(changed);
+      review.status = "approved";
+    });
+  const { data, error } = await sb().from("app_entries")
+    .update({ payload: { ...expected, status: "approved" } })
+    .eq("id", expected.id).eq("kind", "guest-review")
+    .contains("payload", { ...expected, status: "pending" }).select("id").maybeSingle();
+  if (error) throw error;
+  if (!data) throw new Error(changed);
 }

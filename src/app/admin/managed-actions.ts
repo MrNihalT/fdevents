@@ -7,6 +7,7 @@ import { content, GALLERY_TAG, REVIEWS_TAG } from "@/lib/content";
 import { services } from "@/data/services";
 import {
   createInvitation,
+  approveGuestReview,
   saveEntry,
   deleteEntry,
   listEntries,
@@ -189,13 +190,13 @@ export async function inviteAction(
       throw new Error(
         "Add a customer name (up to 100 characters) and event (up to 160).",
       );
-    const code = await createInvitation(name, event);
+    const reusable = f.get("format") !== "code";
+    const code = await createInvitation(name, event, reusable);
     revalidatePath("/admin");
     return {
       ok: true,
-      message:
-        "Copy this code now; only its secure hash is stored. It expires in 30 days and can be used once.",
-      code,
+      message: `Invitation ready for ${name}. Copy it before leaving this page.`,
+      ...(reusable ? { reviewPath: `/write-review?invite=${code}` } : { code }),
     };
   } catch (e) {
     return error(e);
@@ -211,13 +212,8 @@ export async function removeEntryAction(id: string) {
   await deleteEntry(id);
   refresh();
 }
-export async function approveReviewAction(id: string) {
+export async function approveReviewAction(review: GuestReview) {
   await admin();
-  const entry = (await listEntries("guest-review")).find((e) => e.id === id);
-  if (!entry) return;
-  await saveEntry("guest-review", {
-    ...(entry.payload as GuestReview),
-    status: "approved",
-  });
+  await approveGuestReview(review);
   refresh();
 }

@@ -48,7 +48,7 @@ export default async function ReviewsPage() {
               ))}
             </Stagger>
           ) : (
-            <p className="text-center text-muted">Customer reviews will appear here after approval. If you have held an event with us, ask the team for your review code.</p>
+            <p className="text-center text-muted">Customer reviews will appear here after approval. If you have held an event with us, ask the team for a personal review link.</p>
           )}
         </div>
       </section>
@@ -57,8 +57,7 @@ export default async function ReviewsPage() {
           <p className="font-accent text-4xl italic text-wine">Celebrated with us?</p>
           <h2 className="display mt-3 text-4xl">We&apos;d love to hear from you</h2>
           <Ornament className="mt-6" />
-          <Link href="/write-review" className="btn btn-wine mt-8">Write a review with your code</Link>
-          <p className="mt-5 text-sm text-muted">No invitation yet? Ask our team for your review code.</p>
+          <p className="mt-5 text-sm text-muted">Open your personal review link to write or edit your review.</p>
           <a
             href={whatsappLink("Hello FD Events! I'd like to share a review of my event.")}
             target="_blank"
@@ -67,6 +66,7 @@ export default async function ReviewsPage() {
           >
             <WhatsAppIcon className="h-4 w-4" /> Request an invitation
           </a>
+          <p className="mt-5"><Link href="/write-review" className="text-sm text-wine underline">Have a one-time code?</Link></p>
         </Reveal>
       </section>
     </>

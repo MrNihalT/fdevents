@@ -123,6 +123,45 @@ test("revoked, expired and invalid codes cannot submit reviews", async () => {
   }
 });
 
+test("a private link edits one review and each change needs fresh approval", async () => {
+  const { store, dir, clean } = await loadStore();
+  try {
+    const link = await store.createInvitation("Guest", "Reception", true);
+    const other = await store.createInvitation("Second guest", "", true);
+    const code = await store.createInvitation("Legacy guest", "");
+    assert.equal(await store.getReviewEditor(code), null);
+    assert.equal((await store.getReviewEditor(link)).name, "Guest");
+    assert.equal((await store.getReviewEditor(link)).review, null);
+    const first = "Everything ran on time.";
+    const edit = "We loved the music and the food.";
+    await Promise.all([1, 2].map(() => store.submitInvitedReview(link, 4, first)));
+    const [entry] = await store.listEntries("guest-review");
+    await store.approveGuestReview(entry.payload);
+    await store.submitInvitedReview(link, 4, first);
+    assert.equal((await store.getReviewEditor(link)).review.status, "approved");
+    await store.submitInvitedReview(link, 5, edit);
+    const { review } = await store.getReviewEditor(link);
+    assert.equal(review.rating, 5);
+    assert.equal(review.quote, edit);
+    assert.equal(review.status, "pending");
+    assert.equal((await store.listEntries("guest-review")).length, 1);
+    assert.equal((await store.getManagedContent()).reviews.length, 0);
+    await assert.rejects(store.approveGuestReview(entry.payload), /changed/);
+    assert.equal((await store.getReviewEditor(other)).review, null);
+    await store.revokeInvitation(entry.id);
+    assert.equal(await store.getReviewEditor(link), null);
+    await assert.rejects(store.submitInvitedReview(link, 2, first));
+    const file = path.join(dir, "content/managed.json");
+    const data = JSON.parse(await readFile(file, "utf8"));
+    data.invitations.find(i => i.name === "Second guest").expiresAt = "2000-01-01";
+    await writeFile(file, JSON.stringify(data));
+    assert.equal(await store.getReviewEditor(other), null);
+    await assert.rejects(store.submitInvitedReview(other, 4, first));
+  } finally {
+    await clean();
+  }
+});
+
 test("seasonal spotlight respects date boundaries and enable state", async () => {
   const { store, clean } = await loadStore();
   try {

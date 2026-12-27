@@ -1,5 +1,7 @@
 "use server";
-import { submitInvitedReview } from "@/lib/content/managed";
+import { updateTag, revalidatePath } from "next/cache";
+import { REVIEWS_TAG } from "@/lib/content";
+import { submitInvitedReview, MANAGED_TAG } from "@/lib/content/managed";
 import type { FormState } from "@/app/admin/actions";
 export async function submitReviewAction(
   _: FormState,
@@ -20,19 +22,22 @@ export async function submitReviewAction(
   )
     return {
       message:
-        "Enter your invitation code, a rating and a review between 10 and 2,000 characters.",
+        "Check your invitation, choose a rating and enter a review between 10 and 2,000 characters.",
     };
   try {
     await submitInvitedReview(code, rating, quote);
+    updateTag(MANAGED_TAG);
+    updateTag(REVIEWS_TAG);
+    revalidatePath("/admin");
     return {
       ok: true,
       message:
-        "Thank you for sharing your experience. Your review has been sent to FD Events for approval.",
+        "Thank you for sharing your experience. Your review has been saved. FD Events checks new reviews and edits before publishing.",
     };
   } catch {
     return {
       message:
-        "This code is invalid, expired or already used, or the service is unavailable. Please contact FD Events if you need help.",
+        "We couldn’t save your review. Please try again or ask FD Events to check your invitation.",
     };
   }
 }

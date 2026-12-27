@@ -219,13 +219,14 @@ async function AdminContent() {
                 <li key={i.id} className="py-4">
                   <p className="font-medium">{i.name}</p>
                   <p className="text-sm text-muted">
-                    {i.event} ·{" "}
+                    {i.event && `${i.event} · `}
+                    {i.reusable ? "Personal link" : "One-time code"} ·{" "}
                     {i.revoked
                       ? "Revoked"
-                      : i.usedAt
-                        ? "Used"
-                        : i.expired
-                          ? "Expired"
+                      : i.expired
+                        ? "Expired"
+                        : i.usedAt
+                          ? "Submitted"
                           : "Waiting for customer"}
                   </p>
                   <p className="text-sm text-muted">
@@ -234,11 +235,11 @@ async function AdminContent() {
                       timeZone: "Asia/Kolkata",
                     })}
                   </p>
-                  {!i.usedAt && !i.revoked && (
+                  {!i.expired && !i.revoked && (i.reusable || !i.usedAt) && (
                     <AdminActionButton
                       action={revokeInvitationAction.bind(null, i.id)}
                     >
-                      Revoke code
+                      Revoke invitation
                     </AdminActionButton>
                   )}
                 </li>
@@ -262,7 +263,7 @@ async function AdminContent() {
                   </p>
                   {r.status === "pending" && (
                     <AdminActionButton
-                      action={approveReviewAction.bind(null, e.id)}
+                      action={approveReviewAction.bind(null, r)}
                     >
                       Approve & publish
                     </AdminActionButton>

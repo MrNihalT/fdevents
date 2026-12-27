@@ -5,7 +5,7 @@ import { isAdmin, signIn, signOut } from "@/lib/auth";
 import { GALLERY_TAG, REVIEWS_TAG, content } from "@/lib/content";
 import { galleryCategories } from "@/lib/content/types";
 
-export type FormState = { ok?: boolean; message?: string; code?: string };
+export type FormState = { ok?: boolean; message?: string; code?: string; reviewPath?: string };
 
 const MAX_UPLOAD = 4 * 1024 * 1024;
 

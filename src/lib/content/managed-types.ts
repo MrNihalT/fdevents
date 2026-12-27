@@ -30,12 +30,18 @@ export type GuestReview = {
   createdAt: string;
   status: "pending" | "approved";
 };
+export type ReviewEditor = {
+  name: string;
+  event: string;
+  review: Pick<GuestReview, "quote" | "rating" | "status"> | null;
+};
 export type Invitation = {
   id: string;
   name: string;
   event: string;
   codeHash: string;
   expiresAt: string;
+  reusable?: boolean;
   usedAt?: string;
   revoked?: boolean;
 };

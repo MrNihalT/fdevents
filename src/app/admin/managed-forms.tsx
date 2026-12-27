@@ -1,5 +1,5 @@
 "use client";
-import { useActionState, useTransition, useState, type ReactNode } from "react";
+import { useActionState, useTransition, useState, useSyncExternalStore, type ReactNode } from "react";
 import { site } from "@/config/site";
 import {
   promotionAction,
@@ -9,6 +9,11 @@ import {
 } from "./managed-actions";
 import type { FormState } from "./actions";
 
+const subscribeOrigin = () => () => {};
+function useSiteOrigin() {
+  return useSyncExternalStore(subscribeOrigin, () => window.location.origin, () => site.url);
+}
+
 type Field = {
   name: string;
   label: string;
@@ -17,6 +22,27 @@ type Field = {
   placeholder?: string;
   required?: boolean;
 };
+function ShareReviewLink({ url }: { url: string }) {
+  const [feedback, setFeedback] = useState("");
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(url);
+      setFeedback("Link copied.");
+    } catch {
+      setFeedback("Select the link above and copy it.");
+    }
+  }
+  return (
+    <div className="rounded-lg border border-rule bg-parchment p-5">
+      <label className="block">
+        <span className="label">Private customer link</span>
+        <input readOnly value={url} onFocus={e => e.target.select()} className="field" />
+      </label>
+      <button type="button" onClick={copyLink} className="btn btn-outline mt-3">Copy link</button>
+      <span role="status" className="ml-3 text-sm">{feedback}</span>
+    </div>
+  );
+}
 function Form({
   title,
   description,
@@ -33,6 +59,7 @@ function Form({
   button: string;
 }) {
   const [state, action, pending] = useActionState(save, {});
+  const origin = useSiteOrigin();
   return (
     <form action={action} className="card-retro space-y-5 p-7 sm:p-8">
       <h2 className="display text-3xl">{title}</h2>
@@ -72,6 +99,7 @@ function Form({
           {state.message}
         </p>
       )}
+      {state.reviewPath && <ShareReviewLink key={state.reviewPath} url={new URL(state.reviewPath, origin).href} />}
       {state.code && (
         <div className="rounded-lg border border-rule bg-parchment p-5">
           <p className="label">Customer code — copy before leaving</p>
@@ -81,9 +109,9 @@ function Form({
           <p className="label mt-5">Review page</p>
           <a
             className="mt-2 block break-all underline"
-            href={`${site.url}/write-review`}
+            href="/write-review"
           >
-            {site.url}/write-review
+            {new URL("/write-review", origin).href}
           </a>
           <p className="mt-3 text-sm">
             Send the link and code to this customer. You can revoke the
@@ -179,9 +207,9 @@ export function InvitationForm() {
   return (
     <Form
       title="Invite a customer to review"
-      description="Enter the customer's name and event. A random one-time code is generated for this invitation; customers write their own review and you approve it before publishing."
+      description="Send a private link to the customer. They can write their review and reopen the link to edit it for 30 days. You approve each change before it appears on the site."
       action={inviteAction}
-      button="Generate review code"
+      button="Create invitation"
       fields={[
         { name: "name", label: "Customer name", max: 100 },
         {
@@ -191,7 +219,15 @@ export function InvitationForm() {
           required: false,
         },
       ]}
-    />
+    >
+      <label className="block">
+        <span className="label">Invitation type</span>
+        <select name="format" defaultValue="link" className="field">
+          <option value="link">Personal review link</option>
+          <option value="code">One-time code</option>
+        </select>
+      </label>
+    </Form>
   );
 }
 export function AdminActionButton({
