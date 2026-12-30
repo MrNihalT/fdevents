@@ -1,8 +1,9 @@
 "use client";
 
+import { Modal } from "./modal";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import type { GalleryItem } from "@/lib/content/types";
 
 /** Album view: category tabs, masonry photos and a full-screen lightbox. */
@@ -16,21 +17,6 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
     (dir: 1 | -1) => setLightbox((i) => (i === null ? i : (i + dir + visible.length) % visible.length)),
     [visible.length],
   );
-
-  useEffect(() => {
-    if (lightbox === null) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setLightbox(null);
-      if (e.key === "ArrowRight") step(1);
-      if (e.key === "ArrowLeft") step(-1);
-    };
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [lightbox, step]);
 
   const current = lightbox !== null ? visible[lightbox] : null;
 
@@ -80,8 +66,8 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
                   sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                   className="film h-auto w-full object-cover group-hover:scale-[1.025]"
                 />
-                <span className="absolute inset-0 bg-gradient-to-t from-ink/80 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                <span className="absolute inset-x-0 bottom-0 translate-y-3 p-5 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                <span className="absolute inset-0 bg-gradient-to-t from-ink/80 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100" />
+                <span className="absolute inset-x-0 bottom-0 translate-y-3 p-5 opacity-0 transition-[opacity,transform] duration-500 group-hover:translate-y-0 group-focus-visible:translate-y-0 [@media(hover:none)]:translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100">
                   <span className="block font-mono text-xs uppercase tracking-[0.12em] text-mustard-soft">
                     {item.category}
                   </span>
@@ -94,16 +80,15 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
         </AnimatePresence>
       </motion.ul>
 
-      <AnimatePresence>
         {current && (
-          <motion.div
-            role="dialog"
-            aria-modal="true"
+          <Modal
+            dismiss={() => setLightbox(null)}
+            onKeyDown={e => {
+              if (e.key === "ArrowRight") step(1);
+              if (e.key === "ArrowLeft") step(-1);
+            }}
             aria-label={current.title}
-            className="fixed inset-0 z-[95] flex items-center justify-center bg-ink/95 p-4 backdrop-blur-sm"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            className="m-0 h-dvh w-full max-h-none max-w-none overscroll-contain fixed inset-0 z-[95] flex items-center justify-center bg-ink/95 p-4 backdrop-blur-sm"
             onClick={() => setLightbox(null)}
           >
             <motion.figure
@@ -133,9 +118,8 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
             <LightboxButton label="Close" className="right-4 top-4" onClick={() => setLightbox(null)} d="M6 6l12 12M18 6 6 18" />
             <LightboxButton label="Previous photo" className="left-2 top-1/2 sm:left-6" onClick={() => step(-1)} d="M15 5l-7 7 7 7" />
             <LightboxButton label="Next photo" className="right-2 top-1/2 sm:right-6" onClick={() => step(1)} d="M9 5l7 7-7 7" />
-          </motion.div>
+          </Modal>
         )}
-      </AnimatePresence>
     </div>
   );
 }

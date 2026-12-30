@@ -31,8 +31,8 @@ export function WorkGrid({ items }: { items: GalleryItem[] }) {
               className="film object-cover object-[50%_30%] group-hover:scale-105"
               />
             </ImageCurtain>
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/0 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-            <div className="absolute inset-x-0 bottom-0 translate-y-4 p-5 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/0 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100" />
+            <div className="absolute inset-x-0 bottom-0 translate-y-4 p-5 opacity-0 transition-[opacity,transform] duration-500 group-hover:translate-y-0 group-focus-visible:translate-y-0 [@media(hover:none)]:translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100">
               <p className="font-mono text-xs uppercase tracking-[0.12em] text-mustard-soft">{item.category}</p>
               <p className="display mt-1 text-xl text-cream sm:text-2xl">{item.title}</p>
             </div>

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 const origin=process.env.CHECK_ORIGIN || 'http://localhost:3002';
-const publicOrigin=process.env.NEXT_PUBLIC_SITE_URL || 'https://fdevents.vercel.app';
+const publicOrigin=process.env.NEXT_PUBLIC_SITE_URL || 'https://fdevents.org';
 for(const path of ['/', '/event-management/wayanad', '/event-management', '/services/catering', '/planning-guide', '/films']) {
  const r=await fetch(origin+path); const html=await r.text();assert.equal(r.status,200);
  const title=html.match(/<title>(.*?)<\/title>/)?.[1];

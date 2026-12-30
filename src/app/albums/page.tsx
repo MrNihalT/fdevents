@@ -1,3 +1,4 @@
+import { site } from "@/config/site";
 import { GalleryGrid } from "@/components/gallery-grid";
 import { JsonLd, imageGalleryJsonLd } from "@/components/json-ld";
 import { Reveal } from "@/components/motion";
@@ -36,13 +37,13 @@ export default async function AlbumsPage() {
       <section className="mx-auto max-w-[90rem] px-6 py-28 sm:px-8">
         <Reveal>
           <SectionHeading tag="Browse by occasion" title={<>From our <em>albums</em></>}>
-            Tap a photograph to enlarge it. Reference photographs are included for style and menu ideas; ask our team for recent event work.
+            {items.length > 0 && "Tap a photograph to enlarge it. Reference photographs are included for style and menu ideas."}
           </SectionHeading>
         </Reveal>
         {items.length ? (
           <GalleryGrid items={items} />
         ) : (
-          <p className="text-center text-muted">New albums are on their way.</p>
+          <p className="text-center text-muted">New albums are on their way. <a href={new URL("reels/", site.social.instagram).href} className="text-wine underline underline-offset-4" target="_blank" rel="noopener noreferrer">See our recent events on Instagram</a>.</p>
         )}
       </section>
     </>

@@ -73,7 +73,7 @@ export function EnquiryForm({ defaultService, serviceOptions = defaults }: { def
                 key={s.slug}
                 aria-pressed={on}
                 onClick={() => toggle(s.name)}
-                className={`rounded-full border-[1.5px] px-4 py-1.5 font-mono text-xs uppercase tracking-[0.08em] transition-colors ${
+                className={`min-h-11 rounded-full border-[1.5px] px-4 py-1.5 font-mono text-xs uppercase tracking-[0.08em] transition-colors ${
                   on ? "border-wine bg-wine text-cream" : "border-rule text-muted hover:border-ink hover:text-ink"
                 }`}
               >
@@ -86,14 +86,14 @@ export function EnquiryForm({ defaultService, serviceOptions = defaults }: { def
 
       <label className="block">
         <span className="label">Anything else?</span>
-        <textarea name="notes" rows={3} className="field resize-none" placeholder="Theme, budget, special requests…" />
+        <textarea name="notes" rows={3} className="field resize-y" placeholder="Theme, budget, special requests…" />
       </label>
 
       <div>
         <button type="submit" className="btn btn-whatsapp w-full">
-          <WhatsAppIcon className="h-4 w-4" /> Send enquiry on WhatsApp
+          <WhatsAppIcon className="h-4 w-4" /> Continue to WhatsApp
         </button>
-        <p className="mt-3 text-center text-sm text-muted">Opens WhatsApp with your details filled in — just tap send.</p>
+        <p className="mt-3 text-center text-sm text-muted">Review your message in WhatsApp, then tap send.</p>
       </div>
     </form>
   );

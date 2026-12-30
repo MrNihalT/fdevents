@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
+import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useEffect, useState } from "react";
 import { navLinks, site } from "@/config/site";
 import { whatsappLink } from "@/lib/whatsapp";
 import { PhoneIcon, WhatsAppIcon } from "./icons";
+import { Modal } from "./modal";
 import { Logo } from "./logo";
 import { SocialLinks } from "./social";
 
@@ -21,7 +22,11 @@ export function Header() {
   useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 40));
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    const desktop = window.matchMedia("(min-width: 80rem)");
+    const closeOnDesktop = () => { if (desktop.matches) setOpen(false); };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
   }, [open]);
 
   const hasHero = HERO_ROUTES.includes(pathname) || pathname.startsWith("/services/") || pathname.startsWith("/event-management");
@@ -68,14 +73,6 @@ export function Header() {
             <div className="hidden 2xl:block">
               <SocialLinks tone={solid ? "dark" : "light"} size="sm" />
             </div>
-            <a
-              href={whatsappLink()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`btn hidden px-5! py-2.5! sm:inline-flex ${solid ? "btn-wine" : "btn-cream"}`}
-            >
-              Book Now
-            </a>
             <button
               type="button"
               className={`grid h-11 w-11 place-items-center xl:hidden ${solid ? "text-ink" : "text-cream"}`}
@@ -92,18 +89,12 @@ export function Header() {
         </div>
       </header>
 
-      <AnimatePresence>
         {open && (
-          <motion.div
+          <Modal
+            dismiss={() => setOpen(false)}
             id="mobile-menu"
-            role="dialog"
-            aria-modal="true"
             aria-label="Menu"
-            initial={{ y: "-100%" }}
-            animate={{ y: 0 }}
-            exit={{ y: "-100%" }}
-            transition={{ duration: 0.35, ease: [0.76, 0, 0.24, 1] }}
-            className="wine-section fixed inset-0 z-[90] flex flex-col overflow-y-auto px-6 py-6"
+            className="wine-section m-0 h-dvh w-full max-h-none max-w-none overscroll-contain fixed inset-0 z-[90] flex flex-col overflow-y-auto px-6 py-6"
           >
             <div className="flex items-center justify-between">
               <Logo light />
@@ -129,10 +120,10 @@ export function Header() {
                   >
                     <Link
                       href={l.href}
+                      aria-current={isActive(l.href) ? "page" : undefined}
                       onClick={() => setOpen(false)}
                       className="flex items-baseline gap-4 py-3"
                     >
-                      <span className="font-mono text-xs text-mustard-soft">{String(i + 1).padStart(2, "0")}</span>
                       <span className={`display text-4xl ${isActive(l.href) ? "font-accent italic text-mustard-soft" : "text-cream"}`}>
                         {l.label}
                       </span>
@@ -157,9 +148,8 @@ export function Header() {
                 <SocialLinks tone="light" />
               </div>
             </motion.div>
-          </motion.div>
+          </Modal>
         )}
-      </AnimatePresence>
     </>
   );
 }

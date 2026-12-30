@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Event Management Services in Wayanad",
   description:
-    "Weddings, catering, stage décor, buffet & Islamic counters, dessert tables, mehandi, song team, sound, premium cars, bus rental and security — all in Wayanad.",
+    "Explore wedding planning, catering, stage décor and guest transport in Wayanad. Choose an individual service or ask FD Events for a full event quotation.",
   path: "/services",
   image: photo("photo-1745573673583-a51f665ae48e"),
   imageAlt: "Floral wedding stage with ivory and gold decoration",
@@ -26,7 +26,7 @@ export default async function ServicesPage() {
         tag="What we offer"
         title={
           <>
-            Everything your celebration <em>deserves</em>
+            Event services in <em>Wayanad</em>
           </>
         }
         image={photo("photo-1745573673583-a51f665ae48e")}
@@ -36,7 +36,7 @@ export default async function ServicesPage() {
       <section className="paper-section py-28">
         <div className="mx-auto max-w-[90rem] px-6 sm:px-8">
           <Reveal>
-            <SectionHeading tag="All under one roof" title={<>Our <em>services</em></>}>
+            <SectionHeading tag="Planning and catering" title={<>What you can <em>book</em></>}>
               Wedding planning, catering and event arrangements in Wayanad, Kozhikode and North Kerala. Book a complete event package or enquire about a single service.
             </SectionHeading>
           </Reveal>

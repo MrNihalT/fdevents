@@ -7,7 +7,7 @@ export const site = {
   tagline: "Event planning and catering in Wayanad",
   description:
     "FD Events is Wayanad's full-service event management team — weddings, engagements & receptions across Kerala, with catering, stage décor, mehandi, sound, cars and buses.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://fdevents.vercel.app").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://fdevents.org").replace(/\/$/, ""),
   phone: "+91 85909 62100",
   phoneRaw: "+918590962100",
   secondaryPhone: "+91 97785 48881",
